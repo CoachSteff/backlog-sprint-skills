@@ -1,0 +1,225 @@
+---
+name: "Sprint"
+description: "Run one sprint against the project's BACKLOG.md: take three to six items, sharpen their done-criteria through four expert lenses, delegate each item to a worker (a Craft Agents session, or a Claude Code subagent), review the results against the criteria and close them in the backlog. The backlog says what; the sprint says who and how."
+alwaysAllow: ["Read", "Bash", "Write", "Edit"]
+requires: "The backlog skill. Full mode: Craft Agents session tools (spawn_session, list_sessions, get_session_info, set_session_labels, set_session_status, send_agent_message). Light mode: Claude Code's Agent tool."
+---
+
+# Sprint: Plan, Delegate, Review, Close
+
+A sprint is one round of execution against the backlog. You pick a handful of items, hand each
+to a worker, check what comes back against the item's criteria, and close it in the backlog.
+You are the sprint lead: you plan, delegate, review and close. You build only what is too small
+to be worth a worker of its own.
+
+Three skills, three jobs, no overlap:
+
+| Skill | Owns |
+|---|---|
+| `backlog` | **what**: the list in `BACKLOG.md`, its IDs, criteria, priorities and evidence |
+| `sprint` | **who and how**: picking items, workers, review, closing items |
+| `handover` / `resume` | **the session boundary**: the baton to the next session |
+
+**The backlog is your only list.** You keep no task list of your own, in chat or in a file.
+Nothing is delegated that is not a backlog item. New work goes into the backlog first, through the
+`backlog` skill's format, and only then into a sprint.
+
+**Fixed scope, not fixed time.** A sprint is three to six items. Work discovered during the
+sprint goes into the backlog, not into this sprint.
+
+## Two modes
+
+| | Full mode (Craft Agents) | Light mode (Claude Code and others) |
+|---|---|---|
+| Worker | a separate session made with `spawn_session` | a subagent made with the `Agent` tool |
+| Visible to the user | yes: each worker is its own session in the sidebar, with labels and status | no: the subagent runs inside your session and only its report comes back |
+| Review | asynchronous, when a worker sets `needs-review` | immediate, when the subagent returns |
+| Steps | 0 to 6 | 0, 1, 4, 5, 6 (skip 2 and 3) |
+
+Detect the mode from your tools: `spawn_session` available means full mode. With neither
+`spawn_session` nor `Agent`, do step 1 (plan), post it, and stop.
+
+---
+
+## Step 0. Ground yourself
+
+1. Read the project's `CLAUDE.md` / `AGENTS.md` / README, and the `backlog` skill if you have
+   not this session.
+2. Full mode: `get_session_info()` with no arguments, for your session id, labels and working
+   directory.
+3. Find the project's `BACKLOG.md`. No project, or no backlog home that is obvious from the
+   working directory: ask the user once where it belongs. Do not invent one.
+4. Full mode, first sprint in this workspace: run the **one-time setup** at the end of this file.
+
+## Step 1. Plan the sprint
+
+1. **Intake.** If the user brought a new request, turn it into backlog items first: one item
+   per outcome, added with the `backlog` skill. Then plan from the backlog like any other sprint.
+2. **Groom if stale.** If `last_groomed` is more than 14 days old, groom before picking.
+3. **Pick** three to six items, from `Doing` (unfinished from an earlier sprint) first, then
+   `Ready` in priority order. Never pick from `Open`: an item without criteria cannot be
+   reviewed. Skip any item that is outward-facing (sends, publishes, pushes to a remote,
+   deploys, spends, contacts anyone) unless the user explicitly put it in this sprint; skip any
+   that waits on a decision only the user can make.
+4. **Sharpen each picked item through the four lenses.** Each lens must change the item or it
+   was done for show:
+   1. *The expert gap*: what would a top practitioner add or refuse here?
+   2. *Primary material*: the raw inputs, not summaries, and where they live.
+   3. *Methods and tools*: the technique, and the skill or source that covers it.
+   4. *External criteria*: rewrite `Done when` until every line is checkable by someone who was
+      not here: a command that passes, a count that matches a source, a validator, a thing you
+      can see.
+   Write the sharpened criteria back into the item, through the `backlog` skill.
+5. **Post the sprint plan** in chat: a one-line sprint goal, then the items with IDs and
+   criteria. If your permission mode lets you act without asking, carry on; otherwise wait for
+   the user's go-ahead.
+
+## Step 2. Survey the sessions (full mode)
+
+Before you spawn anything, find what already exists. Duplicating a live worker is the most
+common mistake.
+
+1. `list_sessions` with `search` for the item IDs and two or three keywords of each item, then
+   with open statuses (`todo`, `in-progress`, `needs-review`, `blocked`, `changes-requested`),
+   and with `label` set to the project's `project::` value.
+2. `get_session_info` on every plausible match: labels, status, `parentSessionId`, `task`.
+3. Sort each match:
+   - **Adopt**: live work on a picked item. It becomes that item's worker; no new spawn.
+   - **Feed**: finished work whose result an item needs. Cite it in the worker brief.
+   - **Duplicate**: overlaps a session you adopt or spawn. Mark it, do not spawn the overlap.
+   - **Unrelated**: ignore.
+
+`list_sessions` sees only this workspace. If the project plausibly lives in another workspace
+too, say so in the review rather than assuming the room is empty.
+
+## Step 3. Labels and relations (full mode)
+
+| Label | Meaning |
+|---|---|
+| `project::<slug>` | the project the backlog belongs to. One kebab-case slug per project, reused |
+| `parent::<sprint session id>` | relates a session to this sprint. Mirrors `parentSessionId` for spawned workers; the only link there is for adopted ones |
+| `priority::<1-3>` | copied from the item's `P1`-`P3` |
+| `attempt::<n>` | review round of a worker, starting at 1 |
+
+Worker sessions are named after their item: `B-005 Fix the delete crash`. The ID in the name is
+what ties a session to the backlog.
+
+A label the workspace does not define is silently dropped. If one is missing, run the one-time
+setup below; do not carry on as if it were there.
+
+- `set_session_labels` **replaces** the whole list. Read the current labels with
+  `get_session_info` first and write back the union, so you never drop a label someone else set.
+- Write at most six label changes per minute; the app throttles bursts.
+- Label yourself first with `project::<slug>`.
+- **Spawned workers** are related by the app: `spawn_session` sets `parentSessionId` and the
+  sidebar files them under you. Pass `project::<slug>`, `parent::<your id>` and
+  `priority::<n>` in `labels`.
+- **Adopted sessions** cannot be re-parented. Relate them with `parent::<your id>` and
+  `project::<slug>`, rename nothing, and `send_agent_message` them: who you are, the item ID and
+  its criteria, and that they hand back by setting `needs-review` or `blocked`.
+- **Duplicates** get `project::<slug>` and a message pointing them at the session that carries
+  the item. Never close or archive a live session: closing is the user's call.
+- **Statuses** you may set are open ones: `todo`, `in-progress`, `needs-review`,
+  `changes-requested`, `blocked`, `backlog`. Never `done` or `cancelled`.
+
+## Step 4. Delegate
+
+For each picked item without an adopted worker, start a worker with the brief below, complete.
+The worker sees nothing of this conversation.
+
+- **Full mode:** `spawn_session` with `name` `<ID> <item title>`, the labels above, only the
+  `workingDirectory` and `enabledSourceSlugs` the item needs, and `permissionMode` `ask` or
+  `guarded` by default (`allow-all` only for internal file work with a hard test).
+- **Light mode:** one `Agent` call per item. Run independent items in parallel; run items that
+  touch the same files one after another.
+
+```
+You are a worker for sprint <your session id or "light">, project <slug>, item <ID>.
+Do not delegate further.
+
+Goal: <the item title as one outcome>
+Context: <paths, ids, links, decisions already made; nothing that says "as discussed">
+Primary material: <what to read first, where it lives>
+Method: <the method or skill to use>
+Done when (each must pass; report each line):
+  1. <criterion from the backlog item>
+  2. <...>
+Out of scope: <what not to touch>
+Hard limits: nothing outward-facing (no email, post, publish, remote push, deploy, spend,
+contact) unless this brief explicitly allows it. Never delete. Do not edit BACKLOG.md; the
+sprint lead closes the item.
+Hand back: what you produced, where it lives, and your result per criterion.
+<full mode only:> Then set_session_status("needs-review"). If blocked on a decision or missing
+input, post what you need and set_session_status("blocked").
+```
+
+Then record the link in the backlog: move the item to `Doing` and add one line,
+`- Sprint: <your session id> · worker: <worker session id or "subagent"> · attempt: 1`. Commit
+the backlog. That line lets you, or a session after compaction, rebuild the sprint from the file
+instead of from memory.
+
+## Step 5. Review
+
+**Full mode:** do not poll. Workers ring the bell by setting `needs-review` or `blocked`; the
+user or an automation brings you back. Then read the `Doing` items of this sprint from
+`BACKLOG.md`, and `get_session_info` each worker. Status comes from the tool at that moment,
+never from memory. **Light mode:** review each subagent's report as it returns.
+
+1. **Handed back:** re-run every criterion yourself where it is checkable.
+   - Pass on every line: close the item through the `backlog` skill's `done` mode, with the
+     evidence and the commit.
+   - Fail: send it back naming exactly the failing criterion, and raise the attempt count in
+     the backlog line. Full mode: `set_session_status(<id>, "changes-requested")`,
+     `attempt::<n+1>`, and `send_agent_message`. Light mode: a new `Agent` call with the
+     original brief plus what failed. Never loosen a criterion so it passes.
+   - Third failed attempt: stop. Move the item to `Blocked` with what failed, set the worker to
+     `blocked`, and list it as a question for the user.
+2. **Blocked:** resolve it from the repo, the docs, a source or another worker's output if you
+   can. What only the user can answer goes to `Blocked` in the backlog and becomes a question.
+
+## Step 6. Close the sprint
+
+The sprint ends when every picked item is done or blocked, or when the context gets heavy.
+
+1. Anything you learned along the way that is new work goes into the backlog as an item.
+2. Items still in progress stay in `Doing` with their sprint line, so the next sprint picks them
+   up first.
+3. **Sprint review**, in the user's language. Lead with what it means in two or three sentences,
+   then one table: item, worker, relation (spawned, adopted, subagent), status (running, done,
+   stuck), result or next step, checked live, "unknown" if you could not. Then what you
+   reorganised (labels, relations), one line each, and the questions for the user, numbered,
+   plain language, options spelled out, or "none".
+4. If the work continues in a fresh session, run the `handover` skill
+   ([handover-skills](https://github.com/CoachSteff/handover-skills)); its next steps cite
+   backlog IDs rather than copying items.
+
+---
+
+## One-time setup (full mode)
+
+Craft Agents ships with the statuses `backlog`, `todo`, `needs-review`, `done` and `cancelled`,
+and with no labels. A sprint needs a few more. Check once per workspace; add only what is
+missing; tell the user what you added.
+
+1. **Labels**, in the workspace's `labels/config.json`, each with a `valueType`:
+   `project` (string), `parent` (string), `priority` (number), `attempt` (number). Without a
+   `valueType` a label cannot hold a value and `project::my-app` is dropped.
+2. **Statuses**, in the workspace's `statuses/config.json`, category `open`:
+   `in-progress`, `blocked`, `changes-requested`.
+3. Prefer the `craft-agent label` CLI or the app's settings over editing JSON. Read the app's
+   `labels.md` and `statuses.md` docs before you touch either file, and run
+   `config_validate` afterwards.
+
+If you cannot add them (no write access, or the user declines), run the sprint anyway with what
+exists: skip missing labels, use `needs-review` for every hand-back and `todo` for work sent
+back, and say so in the sprint review.
+
+## Do not
+
+- Do not keep a list outside the backlog, or delegate work that is not a backlog item.
+- Do not pull new work into a running sprint; it goes into the backlog.
+- Do not spawn a worker that already exists; survey first.
+- Do not overwrite a label list you did not read first.
+- Do not close or archive live sessions.
+- Do not close an item without evidence on every criterion, or report a status from memory.
+- Do not let a worker take an outward-facing action its brief does not explicitly allow.

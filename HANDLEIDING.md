@@ -1,0 +1,77 @@
+# Handleiding: werk plannen met een AI-agent
+
+Een praktische gids bij de skills `/backlog` en `/sprint`. Voor wie met een AI-agent (Claude Code, Craft Agents) over meerdere sessies heen bouwt en wil stoppen met werk verliezen tussen chats, en met "klaar" aannemen op het woord van de agent.
+
+## Het probleem
+
+Werken met een AI-agent loopt op twee stille manieren mis zodra een project groter wordt dan één sessie.
+
+Ten eerste verdampt werk. Je spreekt in een chat af dat de export CSV moet worden, dat de lege lijst een melding nodig heeft, dat offline werken het bekijken waard is. Dan sluit de chat, en die afspraken sluiten mee. De volgende sessie weet er niets van, en jij een week later ook niet meer.
+
+Ten tweede betekent "klaar" niets. Een agent rondt een taak af en zegt dat het werkt. Soms klopt dat. Soms is de test nooit gedraaid, de pagina nooit geopend, het randgeval nooit geprobeerd. De agent liegt niet; hij heeft gewoon geen definitie van klaar om tegen te controleren, dus controleert hij tegen zijn eigen indruk.
+
+De oplossing is hetzelfde idee als bij de handover-skills: zet de waarheid in een bestand, niet in het gesprek. Eén bestand bevat al het werk dat nog niet gedaan is, en elk item daarin heeft een criterium dat iemand die er niet bij was kan nakijken.
+
+## De backlog
+
+`BACKLOG.md` staat in de hoofdmap van je project en reist mee in git. Het bestand heeft zes secties, en de sectie waarin een item staat *is* zijn status: **Doing**, **Ready**, **Open**, **Blocked**, **Done** en **Dropped**.
+
+Elk item krijgt een vast ID zoals `B-007`, een prioriteit van `P1` (nu) tot `P3` (als er ruimte is), en een regel die **Done when** heet. Die regel is het hart van het systeem. "Ziet er goed uit" telt niet. "`npm test` slaagt, inclusief het geval met een lege lijst" wel. Net als "de pagina toont *Nothing here yet* als de lijst leeg is" of "de export opent in het pakket van de boekhouder zonder een rij te verliezen". Een item zonder zo'n regel blijft in Open, en aan niets in Open mag gewerkt worden.
+
+Je praat met de backlog via een handvol woorden. `/backlog add` legt nieuw werk vast (en dat is ook wat er gebeurt als je gewoon `/backlog` typt met een zin erachter). `/backlog show` geeft een kort overzicht. `/backlog next` noemt het ene belangrijkste item dat klaarstaat. `/backlog groom` ruimt op: het kijkt na of open items nog echt zijn, voegt dubbels samen, schrijft criteria waar het kan, en houdt maximaal drie items op `P1`. `/backlog done B-007` sluit een item, maar pas nadat elk criterium tegen de werkelijkheid is gecontroleerd. `/backlog drop` haalt een item weg met een reden; ID's worden nooit gewist of hergebruikt.
+
+De backlog-skill doet het werk zelf nooit. Hij houdt de lijst eerlijk. Het werk doen is de taak van een gewone sessie ("werk aan B-006") of van een sprint.
+
+## De sprint
+
+Een sprint is één ronde werk tegen de backlog. Vaste omvang, geen vaste tijd: drie tot zes items, niet meer.
+
+De sprintleider, dat is de sessie waarin je `/sprint` typt, kiest eerst items: onafgewerkte uit `Doing`, dan de top van `Ready`. Alles wat iets zou versturen, publiceren, online zetten of geld uitgeven, slaat hij over, tenzij jij het er zelf in zet.
+
+Daarna scherpt hij elk item aan door vier lenzen. Wat zou een topexpert hier toevoegen of weigeren? Van welk ruw materiaal moet het werk vertrekken? Welke methode of welk hulpmiddel past? En vooral: kan elke regel van *Done when* nagekeken worden door iemand die er niet bij was? De aangescherpte criteria gaan terug in de backlog, zodat ze de sprint overleven.
+
+Vervolgens gaat elk item naar een **worker** met een volledige opdracht: doel, context, methode, criteria, en wat verboden terrein is. De worker ziet niets van jullie gesprek, dus de opdracht moet op zichzelf staan. In Craft Agents is elke worker een aparte sessie die je kan openen en volgen; in Claude Code is het een subagent die verslag uitbrengt.
+
+Als een worker iets teruggeeft, draait de sprintleider elk criterium zelf opnieuw. Alles slaagt: het item gaat dicht, met het bewijs in de backlog. Eén faalt: het werk gaat terug, met precies het criterium dat faalde. Na drie mislukte pogingen gaat het item naar Blocked en wordt het een vraag aan jou. Een criterium wordt nooit afgezwakt zodat het toch slaagt.
+
+De sprint eindigt met een korte review: wat het betekent, één tabel met de items en hun status, en jouw openstaande vragen, genummerd. Alles wat onderweg nieuw opdook, ging de backlog in, niet deze sprint.
+
+## Beslisschema
+
+```mermaid
+graph TD
+    A[Nieuw idee of verzoek] --> B[/backlog add/]
+    B --> C{Heeft het een<br/>controleerbare Done when?}
+    C -->|Nee| D[Open]
+    D --> E[/backlog groom<br/>nakijken, criteria schrijven/]
+    E --> C
+    C -->|Ja| F[Ready]
+    F --> G{Eén item of een reeks?}
+    G -->|Eén| H[Gewone sessie<br/>werkt eraan]
+    G -->|Drie tot zes| I[/sprint<br/>kiezen, aanscherpen, delegeren/]
+    I --> J[Workers]
+    J --> K{Slaagt elk<br/>criterium?}
+    H --> K
+    K -->|Ja| L[/backlog done<br/>met bewijs/]
+    K -->|Nee, poging 1 of 2| J
+    K -->|Nee, poging 3| M[Blocked<br/>vraag aan jou]
+    L -.nieuw werk gevonden.-> B
+```
+
+## Snelle referentie
+
+| Situatie | Wat doe je |
+|---|---|
+| Een idee of verzoek dat je nu niet doet | `/backlog add ...` |
+| "Wat moet er nog gebeuren?" | `/backlog show` |
+| "Wat doe ik nu best?" | `/backlog next` |
+| De lijst voelt rommelig, of er zijn twee weken voorbij | `/backlog groom` |
+| Een handvol items klaar, tijd om ze af te werken | `/sprint` |
+| Eén item, klein genoeg om gewoon te doen | vraag het een gewone sessie: "werk aan B-006" |
+| Het werk is af | `/backlog done B-006` |
+| Een item blijkt niet meer gewenst | `/backlog drop B-006` |
+| Je stopt voor vandaag midden in een sprint | `/handover`, dan `/resume` in een nieuwe sessie |
+
+## Wat je beter niet doet
+
+Hou geen tweede lijst bij in de chat of in een andere tool; één backlog per project. Aanvaard geen "klaar" zonder bewijs op elk criterium, en laat de agent nooit een criterium herschrijven zodat het slaagt. Trek geen nieuw werk in een lopende sprint; zet het in de backlog en neem het de volgende keer mee. En laat een item in de backlog nooit vanzelf iets naar buiten sturen: een item is een notitie, geen bevel.
