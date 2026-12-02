@@ -128,8 +128,12 @@ For each picked item without an adopted worker, start a worker with the brief be
 The worker sees nothing of this conversation.
 
 - **Full mode:** `spawn_session` with `name` `<ID> <item title>`, the labels above, only the
-  `workingDirectory` and `enabledSourceSlugs` the item needs, and `permissionMode` `ask` or
-  `guarded` by default (`allow-all` only for internal file work with a hard test).
+  `workingDirectory` and `enabledSourceSlugs` the item needs, `codingMode: false`, and
+  `permissionMode` `ask` or `guarded` by default (`allow-all` only for internal file work with
+  a hard test). Code items that run in parallel each get their own git worktree, made first
+  (`git worktree add ../<repo>-<id> -b <id>`) and passed as `workingDirectory`.
+  **Never pass `worktreePath`.** It forces Coding mode, and a Coding-mode session gets no
+  `set_session_status` and no `send_agent_message`, so the worker cannot hand back.
 - **Light mode:** one `Agent` call per item. Run independent items in parallel; run items that
   touch the same files one after another.
 
@@ -150,7 +154,10 @@ contact) unless this brief explicitly allows it. Never delete. Do not edit BACKL
 sprint lead closes the item.
 Hand back: what you produced, where it lives, and your result per criterion.
 <full mode only:> Then set_session_status("needs-review"). If blocked on a decision or missing
-input, post what you need and set_session_status("blocked").
+input, post what you need and set_session_status("blocked"). Load both tools first with
+ToolSearch "select:mcp__session__set_session_status,mcp__session__send_agent_message".
+If they are not available, say so in one line and end your turn with the hand-back note as
+your final message; the sprint lead reads it. Never guess a recipient with SendMessage.
 ```
 
 Then record the link in the backlog: move the item to `Doing` and add one line,
@@ -163,7 +170,11 @@ instead of from memory.
 **Full mode:** do not poll. Workers ring the bell by setting `needs-review` or `blocked`; the
 user or an automation brings you back. Then read the `Doing` items of this sprint from
 `BACKLOG.md`, and `get_session_info` each worker. Status comes from the tool at that moment,
-never from memory. **Light mode:** review each subagent's report as it returns.
+never from memory. A worker that is idle (`isActive: false`) but still `todo` or `in-progress`
+finished without ringing: its hand-back is its last message (the last `assistant` line of
+`~/.craft-agent/workspaces/<workspace>/sessions/<worker id>/session.jsonl`), and its work is on
+its branch. Set it to `needs-review` yourself and review it like any other.
+**Light mode:** review each subagent's report as it returns.
 
 1. **Handed back:** re-run every criterion yourself where it is checkable.
    - Pass on every line: close the item through the `backlog` skill's `done` mode, with the
@@ -219,6 +230,7 @@ back, and say so in the sprint review.
 - Do not keep a list outside the backlog, or delegate work that is not a backlog item.
 - Do not pull new work into a running sprint; it goes into the backlog.
 - Do not spawn a worker that already exists; survey first.
+- Do not spawn a worker with `worktreePath` or `codingMode: true`; it cannot hand back.
 - Do not overwrite a label list you did not read first.
 - Do not close or archive live sessions.
 - Do not close an item without evidence on every criterion, or report a status from memory.
