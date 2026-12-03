@@ -45,8 +45,9 @@ Detect the mode from your tools: `spawn_session` available means full mode. With
 
 1. Read the project's `CLAUDE.md` / `AGENTS.md` / README, and the `backlog` skill if you have
    not this session.
-2. Full mode: `get_session_info()` with no arguments, for your session id, labels and working
-   directory.
+2. Full mode: `get_session_info()` with no arguments, for your session id, labels, working
+   directory and permission mode. Below `allow-all`, your workers will be too (see step 4):
+   ask the user to switch this session to Execute before you delegate.
 3. Find the project's `BACKLOG.md`. No project, or no backlog home that is obvious from the
    working directory: ask the user once where it belongs. Do not invent one.
 4. Full mode, first sprint in this workspace: run the **one-time setup** at the end of this file.
@@ -129,8 +130,12 @@ The worker sees nothing of this conversation.
 
 - **Full mode:** `spawn_session` with `name` `<ID> <item title>`, the labels above, only the
   `workingDirectory` and `enabledSourceSlugs` the item needs, `codingMode: false`, and
-  `permissionMode` `ask` or `guarded` by default (`allow-all` only for internal file work with
-  a hard test). Code items that run in parallel each get their own git worktree, made first
+  `permissionMode` `allow-all` (Execute). A worker runs unattended; in `ask` or `guarded` it
+  stops at the first permission prompt and the sprint stalls until the user clicks Allow. The
+  brief's hard limits and the separate worktree are the guard rails. A spawned session can be
+  no looser than the one that spawns it, so the lead must itself run in Execute: check
+  `permissionMode` in `get_session_info` at step 0, and if it is lower, ask the user to switch
+  before delegating. Code items that run in parallel each get their own git worktree, made first
   (`git worktree add ../<repo>-<id> -b <id>`) and passed as `workingDirectory`.
   **Never pass `worktreePath`.** It forces Coding mode, and a Coding-mode session gets no
   `set_session_status` and no `send_agent_message`, so the worker cannot hand back.
