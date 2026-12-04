@@ -129,16 +129,18 @@ For each picked item without an adopted worker, start a worker with the brief be
 The worker sees nothing of this conversation.
 
 - **Full mode:** `spawn_session` with `name` `<ID> <item title>`, the labels above, only the
-  `workingDirectory` and `enabledSourceSlugs` the item needs, `codingMode: false`, and
+  `enabledSourceSlugs` the item needs, and
   `permissionMode` `allow-all` (Execute). A worker runs unattended; in `ask` or `guarded` it
   stops at the first permission prompt and the sprint stalls until the user clicks Allow. The
   brief's hard limits and the separate worktree are the guard rails. A spawned session can be
   no looser than the one that spawns it, so the lead must itself run in Execute: check
   `permissionMode` in `get_session_info` at step 0, and if it is lower, ask the user to switch
-  before delegating. Code items that run in parallel each get their own git worktree, made first
-  (`git worktree add ../<repo>-<id> -b <id>`) and passed as `workingDirectory`.
-  **Never pass `worktreePath`.** It forces Coding mode, and a Coding-mode session gets no
-  `set_session_status` and no `send_agent_message`, so the worker cannot hand back.
+  before delegating. A code item gets its own git worktree, made first
+  (`git worktree add ../<repo>-<id> -b <id>`) and passed as `worktreePath`; the worker starts in
+  Coding mode there, so parallel workers never collide. Any other item gets `workingDirectory`.
+  Needs Craft Agents 0.16.3 or later: before it, Coding-mode sessions could not set their
+  status or message other sessions. On an older app, pass the worktree as `workingDirectory`
+  with `codingMode: false` instead.
 - **Light mode:** one `Agent` call per item. Run independent items in parallel; run items that
   touch the same files one after another.
 
@@ -235,7 +237,6 @@ back, and say so in the sprint review.
 - Do not keep a list outside the backlog, or delegate work that is not a backlog item.
 - Do not pull new work into a running sprint; it goes into the backlog.
 - Do not spawn a worker that already exists; survey first.
-- Do not spawn a worker with `worktreePath` or `codingMode: true`; it cannot hand back.
 - Do not overwrite a label list you did not read first.
 - Do not close or archive live sessions.
 - Do not close an item without evidence on every criterion, or report a status from memory.
