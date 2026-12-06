@@ -29,10 +29,7 @@ against reality: a test that passes, a page you can see, a number that matches.
 
 ## How it fits together
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/how-it-works.dark.png">
-  <img src="assets/how-it-works.light.png" alt="You ask the /backlog skill, which writes BACKLOG.md, the one list. The /sprint skill takes its ready items and briefs workers, one item per worktree. The workers' checks prove the work and go back to BACKLOG.md as evidence. PATTERNS.md guides both skills, and /handover cites backlog IDs for the next session." width="100%">
-</picture>
+<img src="assets/how-it-works.png" alt="You ask the /backlog skill, which writes BACKLOG.md, the one list. The /sprint skill takes its ready items and briefs workers, one item per worktree. The workers' checks prove the work and go back to BACKLOG.md as evidence. PATTERNS.md guides both skills, and /handover cites backlog IDs for the next session." width="100%">
 
 You bring the ideas and take the decisions. The `/backlog` skill turns them into items in
 `BACKLOG.md`, the one list. `/sprint` takes the items that are ready and briefs one worker per
