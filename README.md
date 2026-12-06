@@ -35,6 +35,10 @@ against reality: a test that passes, a page you can see, a number that matches.
                      └──────────────────────── new work found along the way ◀────────────────┘
 ```
 
+## The patterns behind it
+
+[PATTERNS.md](PATTERNS.md) sets out the working agreement these skills automate, with no tool-specific wording, so you can hand it to any coding agent.
+
 ## The artifact
 
 ```
