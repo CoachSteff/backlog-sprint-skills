@@ -27,13 +27,19 @@ say "done": it reports success on its own word. These skills fix both. Every pie
 in one file in the repo, and an item only closes when every one of its criteria has been checked
 against reality: a test that passes, a page you can see, a number that matches.
 
-## The loop
+## How it fits together
 
-```
-/backlog add ──▶ BACKLOG.md ──▶ /sprint: pick, sharpen, delegate ──▶ workers ──▶ review ──▶ /backlog done
-                     ▲                                                                       │
-                     └──────────────────────── new work found along the way ◀────────────────┘
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/how-it-works.dark.png">
+  <img src="assets/how-it-works.light.png" alt="You ask the /backlog skill, which writes BACKLOG.md, the one list. The /sprint skill takes its ready items and briefs workers, one item per worktree. The workers' checks prove the work and go back to BACKLOG.md as evidence. PATTERNS.md guides both skills, and /handover cites backlog IDs for the next session." width="100%">
+</picture>
+
+You bring the ideas and take the decisions. The `/backlog` skill turns them into items in
+`BACKLOG.md`, the one list. `/sprint` takes the items that are ready and briefs one worker per
+item, each in its own worktree. Workers prove their work with checks anyone can rerun, and an
+item only closes in `BACKLOG.md` with that evidence. New work found along the way goes back into
+the backlog. [PATTERNS.md](PATTERNS.md) is the working agreement behind both skills, and
+`/handover` hands the next session the backlog IDs instead of a copy of the list.
 
 ## The patterns behind it
 

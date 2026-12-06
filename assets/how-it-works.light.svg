@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" font-family="'Grenadine MVB', Arial, 'Helvetica Neue', sans-serif">
+<defs>
+  <marker id="arrow-text" viewBox="0 0 8 8" refX="8" refY="4.0"
+          markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M0,0 L8,4.0 L0,8 z" fill="#3E3D39"/>
+  </marker>
+  <marker id="arrow-accent" viewBox="0 0 8 8" refX="8" refY="4.0"
+          markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M0,0 L8,4.0 L0,8 z" fill="#00BFFF"/>
+  </marker>
+  <marker id="arrow-border" viewBox="0 0 8 8" refX="8" refY="4.0"
+          markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M0,0 L8,4.0 L0,8 z" fill="#E5E5E2"/>
+  </marker>
+</defs>
+<rect width="1920" height="1080" fill="#FFFFFF"/>
+<text x="64" y="101.4" font-family="'Grenadine MVB', 'Arial Black', 'Helvetica Neue', Arial, sans-serif" font-size="44" font-weight="800" font-style="italic" fill="#3E3D39">BACKLOG AND SPRINT</text>
+<path d="M 428.0 501.73333333333335 L 606.0 501.73333333333335" fill="none" stroke="#E5E5E2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-border)"/>
+<g class="edge-label"><rect x="493.8" y="489.73333333333335" width="46.400000000000006" height="24" rx="12.0" fill="#FFFFFF" stroke="#E5E5E2" stroke-width="1"/><text x="517.0" y="505.93333333333334" font-size="12" font-weight="500" fill="#3E3D39" text-anchor="middle">asks</text></g>
+<path d="M 866.0 501.73333333333335 L 1044.0 501.73333333333335" fill="none" stroke="#E5E5E2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-border)"/>
+<g class="edge-label"><rect x="925.2" y="489.73333333333335" width="59.6" height="24" rx="12.0" fill="#FFFFFF" stroke="#E5E5E2" stroke-width="1"/><text x="955.0" y="505.93333333333334" font-size="12" font-weight="500" fill="#3E3D39" text-anchor="middle">writes</text></g>
+<path d="M 1324.0 501.73333333333335 L 1502.0 501.73333333333335" fill="none" stroke="#E5E5E2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-border)"/>
+<g class="edge-label"><rect x="1366.7" y="489.73333333333335" width="92.60000000000001" height="24" rx="12.0" fill="#FFFFFF" stroke="#E5E5E2" stroke-width="1"/><text x="1413.0" y="505.93333333333334" font-size="12" font-weight="500" fill="#3E3D39" text-anchor="middle">ready items</text></g>
+<path d="M 1632.0 571.7333333333333 L 1632.0 725.6" fill="none" stroke="#E5E5E2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-border)"/>
+<g class="edge-label"><rect x="1602.2" y="636.6666666666667" width="59.6" height="24" rx="12.0" fill="#FFFFFF" stroke="#E5E5E2" stroke-width="1"/><text x="1632.0" y="652.8666666666668" font-size="12" font-weight="500" fill="#3E3D39" text-anchor="middle">briefs</text></g>
+<path d="M 1482.0 795.6 L 1324.0 795.6" fill="none" stroke="#E5E5E2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-border)"/>
+<g class="edge-label"><rect x="1376.5" y="783.6" width="53.0" height="24" rx="12.0" fill="#FFFFFF" stroke="#E5E5E2" stroke-width="1"/><text x="1403.0" y="799.8000000000001" font-size="12" font-weight="500" fill="#3E3D39" text-anchor="middle">prove</text></g>
+<path d="M 1184.0 725.6 L 1184.0 571.7333333333333" fill="none" stroke="#00BFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-accent)"/>
+<g class="edge-label"><rect x="1147.6" y="636.6666666666667" width="72.80000000000001" height="24" rx="12.0" fill="#FFFFFF" stroke="#00BFFF" stroke-width="1"/><text x="1184.0" y="652.8666666666668" font-size="12" font-weight="500" fill="#3E3D39" text-anchor="middle">evidence</text></g>
+<path d="M 736.0 725.6 L 736.0 571.7333333333333" fill="none" stroke="#E5E5E2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6" marker-end="url(#arrow-border)"/>
+<g class="edge-label"><rect x="696.3" y="636.6666666666667" width="79.4" height="24" rx="12.0" fill="#FFFFFF" stroke="#E5E5E2" stroke-width="1"/><text x="736.0" y="652.8666666666668" font-size="12" font-weight="500" fill="#3E3D39" text-anchor="middle">cites IDs</text></g>
+<path d="M 1074.0 277.8666666666667 L 1074.0 346.8 Q 1074.0 354.8 1066.0 354.8 L 744.0 354.8 Q 736.0 354.8 736.0 362.8 L 736.0 431.73333333333335" fill="none" stroke="#E5E5E2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6" marker-end="url(#arrow-border)"/>
+<g class="edge-label"><rect x="875.2" y="342.8" width="59.6" height="24" rx="12.0" fill="#FFFFFF" stroke="#E5E5E2" stroke-width="1"/><text x="905.0" y="359.0" font-size="12" font-weight="500" fill="#3E3D39" text-anchor="middle">guides</text></g>
+<path d="M 1294.0 277.8666666666667 L 1294.0 346.8 Q 1294.0 354.8 1302.0 354.8 L 1624.0 354.8 Q 1632.0 354.8 1632.0 362.8 L 1632.0 431.73333333333335" fill="none" stroke="#E5E5E2" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6" marker-end="url(#arrow-border)"/>
+<g class="edge-label"><rect x="1433.2" y="342.8" width="59.6" height="24" rx="12.0" fill="#FFFFFF" stroke="#E5E5E2" stroke-width="1"/><text x="1463.0" y="359.0" font-size="12" font-weight="500" fill="#3E3D39" text-anchor="middle">guides</text></g>
+<g class="node">
+<rect x="1034.0" y="137.86666666666667" width="300" height="140" rx="16" ry="16" fill="#F6F5F2" stroke="#E5E5E2" stroke-width="1.5"/>
+<g transform="translate(1058.0,161.86666666666667)" fill="none" stroke="#3E3D39" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M12 5v16" />
+  <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg></g>
+<text x="1058.0" y="213.86666666666667" font-size="22" font-weight="700" fill="#3E3D39">PATTERNS.md</text>
+<text x="1058.0" y="233.86666666666667" font-size="14" font-weight="400" fill="#6A6A66" fill-opacity="0.9">The working agreement</text>
+</g>
+<g class="node">
+<rect x="148.0" y="431.73333333333335" width="280" height="140" rx="16" ry="16" fill="#F6F5F2" stroke="#E5E5E2" stroke-width="1.5"/>
+<g transform="translate(172.0,455.73333333333335)" fill="none" stroke="#3E3D39" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+  <circle cx="12" cy="7" r="4" /></svg></g>
+<text x="172.0" y="507.73333333333335" font-size="22" font-weight="700" fill="#3E3D39">You</text>
+<text x="172.0" y="527.7333333333333" font-size="14" font-weight="400" fill="#6A6A66" fill-opacity="0.9">Ideas, decisions, go-live</text>
+</g>
+<g class="node">
+<rect x="606.0" y="431.73333333333335" width="260" height="140" rx="16" ry="16" fill="#F6F5F2" stroke="#E5E5E2" stroke-width="1.5"/>
+<g transform="translate(630.0,455.73333333333335)" fill="none" stroke="#3E3D39" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M13 5h8" />
+  <path d="M13 12h8" />
+  <path d="M13 19h8" />
+  <path d="m3 17 2 2 4-4" />
+  <path d="m3 7 2 2 4-4" /></svg></g>
+<text x="630.0" y="507.73333333333335" font-size="22" font-weight="700" fill="#3E3D39">/backlog</text>
+<text x="630.0" y="527.7333333333333" font-size="14" font-weight="400" fill="#6A6A66" fill-opacity="0.9">Add, groom, close</text>
+</g>
+<g class="node">
+<rect x="1044.0" y="431.73333333333335" width="280" height="140" rx="16" ry="16" fill="#00BFFF" stroke="#D6F5FF" stroke-width="1.5"/>
+<g transform="translate(1068.0,455.73333333333335)" fill="none" stroke="#003C52" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+  <path d="M10 9H8" />
+  <path d="M16 13H8" />
+  <path d="M16 17H8" /></svg></g>
+<text x="1068.0" y="507.73333333333335" font-size="22" font-weight="700" fill="#003C52">BACKLOG.md</text>
+<text x="1068.0" y="527.7333333333333" font-size="14" font-weight="400" fill="#003C52" fill-opacity="0.9">The one list</text>
+</g>
+<g class="node">
+<rect x="1502.0" y="431.73333333333335" width="260" height="140" rx="16" ry="16" fill="#F6F5F2" stroke="#E5E5E2" stroke-width="1.5"/>
+<g transform="translate(1526.0,455.73333333333335)" fill="none" stroke="#3E3D39" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
+  <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" />
+  <path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" />
+  <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" /></svg></g>
+<text x="1526.0" y="507.73333333333335" font-size="22" font-weight="700" fill="#3E3D39">/sprint</text>
+<text x="1526.0" y="527.7333333333333" font-size="14" font-weight="400" fill="#6A6A66" fill-opacity="0.9">Pick, brief, review</text>
+</g>
+<g class="node">
+<rect x="1482.0" y="725.6" width="300" height="140" rx="16" ry="16" fill="#F6F5F2" stroke="#E5E5E2" stroke-width="1.5"/>
+<g transform="translate(1506.0,749.6)" fill="none" stroke="#3E3D39" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M12 8V4H8" />
+  <rect width="16" height="12" x="4" y="8" rx="2" />
+  <path d="M2 14h2" />
+  <path d="M20 14h2" />
+  <path d="M15 13v2" />
+  <path d="M9 13v2" /></svg></g>
+<text x="1506.0" y="801.6" font-size="22" font-weight="700" fill="#3E3D39">Workers</text>
+<text x="1506.0" y="821.6" font-size="14" font-weight="400" fill="#6A6A66" fill-opacity="0.9">One item, one worktree</text>
+</g>
+<g class="node">
+<rect x="1044.0" y="725.6" width="280" height="140" rx="16" ry="16" fill="#F6F5F2" stroke="#E5E5E2" stroke-width="1.5"/>
+<g transform="translate(1068.0,749.6)" fill="none" stroke="#3E3D39" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><svg width="28" height="28" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+  <path d="m9 12 2 2 4-4" /></svg></g>
+<text x="1068.0" y="801.6" font-size="22" font-weight="700" fill="#3E3D39">Checks</text>
+<text x="1068.0" y="821.6" font-size="14" font-weight="400" fill="#6A6A66" fill-opacity="0.9">Tests, real devices</text>
+</g>
+<g class="node">
+<rect x="606.0" y="725.6" width="260" height="140" rx="16" ry="16" fill="#F6F5F2" stroke="#E5E5E2" stroke-width="1.5"/>
+<g transform="translate(630.0,749.6)" fill="none" stroke="#3E3D39" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><svg width="28" height="28" viewBox="0 0 24 24"><path d="m16 3 4 4-4 4" />
+  <path d="M20 7H4" />
+  <path d="m8 21-4-4 4-4" />
+  <path d="M4 17h16" /></svg></g>
+<text x="630.0" y="801.6" font-size="22" font-weight="700" fill="#3E3D39">/handover</text>
+<text x="630.0" y="821.6" font-size="14" font-weight="400" fill="#6A6A66" fill-opacity="0.9">The next session</text>
+</g>
+</svg>
