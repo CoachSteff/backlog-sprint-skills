@@ -78,7 +78,7 @@ Hou geen tweede lijst bij in de chat of in een andere tool; één backlog per pr
 
 ---
 
-Ontworpen door CoachSteff (Steff VanHaverbeke), [coachsteff.live](https://coachsteff.live). © 2026,
+Ontworpen door CoachSteff (Steff Vanhaverbeke), [coachsteff.live](https://coachsteff.live). © 2026,
 gelicentieerd onder [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.nl): je mag het
-delen en aanpassen, met vermelding van Steff VanHaverbeke (CoachSteff), en je deelt jouw versie onder
+delen en aanpassen, met vermelding van Steff Vanhaverbeke (CoachSteff), en je deelt jouw versie onder
 dezelfde licentie. Bron: [github.com/CoachSteff/backlog-sprint-skills](https://github.com/CoachSteff/backlog-sprint-skills).

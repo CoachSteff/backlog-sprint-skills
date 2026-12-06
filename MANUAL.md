@@ -78,7 +78,7 @@ Don't keep a second list in chat or in another tool; one backlog per project. Do
 
 ---
 
-Designed by CoachSteff (Steff VanHaverbeke), [coachsteff.live](https://coachsteff.live). © 2026,
+Designed by CoachSteff (Steff Vanhaverbeke), [coachsteff.live](https://coachsteff.live). © 2026,
 licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): share and adapt it,
-credit Steff VanHaverbeke (CoachSteff), and share your version under the same licence.
+credit Steff Vanhaverbeke (CoachSteff), and share your version under the same licence.
 Source: [github.com/CoachSteff/backlog-sprint-skills](https://github.com/CoachSteff/backlog-sprint-skills).

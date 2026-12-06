@@ -244,5 +244,5 @@ back, and say so in the sprint review.
 
 ---
 
-Designed by CoachSteff (Steff VanHaverbeke). CC BY-SA 4.0: credit Steff VanHaverbeke (CoachSteff)
+Designed by CoachSteff (Steff Vanhaverbeke). CC BY-SA 4.0: credit Steff Vanhaverbeke (CoachSteff)
 and share adaptations under the same licence. Source: https://github.com/CoachSteff/backlog-sprint-skills
