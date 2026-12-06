@@ -210,3 +210,10 @@ way of working is improving: *(adopting: B-003)*
 3. Write `Done when` lines before anything is built.
 4. Run the first sprint with two or three items, and only then go parallel.
 5. Report the four numbers from the third sprint on.
+
+---
+
+Designed by CoachSteff (Steff VanHaverbeke), [coachsteff.live](https://coachsteff.live). © 2026,
+licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/): share and adapt it,
+credit Steff VanHaverbeke (CoachSteff), and share your version under the same licence.
+Source: [github.com/CoachSteff/backlog-sprint-skills](https://github.com/CoachSteff/backlog-sprint-skills).

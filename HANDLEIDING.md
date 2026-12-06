@@ -75,3 +75,10 @@ graph TD
 ## Wat je beter niet doet
 
 Hou geen tweede lijst bij in de chat of in een andere tool; één backlog per project. Aanvaard geen "klaar" zonder bewijs op elk criterium, en laat de agent nooit een criterium herschrijven zodat het slaagt. Trek geen nieuw werk in een lopende sprint; zet het in de backlog en neem het de volgende keer mee. En laat een item in de backlog nooit vanzelf iets naar buiten sturen: een item is een notitie, geen bevel.
+
+---
+
+Ontworpen door CoachSteff (Steff VanHaverbeke), [coachsteff.live](https://coachsteff.live). © 2026,
+gelicentieerd onder [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.nl): je mag het
+delen en aanpassen, met vermelding van Steff VanHaverbeke (CoachSteff), en je deelt jouw versie onder
+dezelfde licentie. Bron: [github.com/CoachSteff/backlog-sprint-skills](https://github.com/CoachSteff/backlog-sprint-skills).

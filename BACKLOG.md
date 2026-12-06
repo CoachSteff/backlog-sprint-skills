@@ -9,7 +9,7 @@ last_groomed: 2026-12-06
 ## Ready
 ### B-001 Bring this repo's skills in line with the global copies  `P1`
 - Added: 2026-12-06 · source: maintainer review 2026-12-06
-- Done when: the backlog and sprint SKILL.md files match the maintainer's working copies, or every remaining difference is a documented, deliberate public-edition change listed in README; one sentence in README says which copy is canonical and how the other follows; the public copies name no person, private project, app or local path (`grep -i` for them finds nothing); MANUAL.md and HANDLEIDING.md still describe what the skills do.
+- Done when: the backlog and sprint SKILL.md files match the maintainer's working copies, or every remaining difference is a documented, deliberate public-edition change listed in README; one sentence in README says which copy is canonical and how the other follows; the public copies name no person, private project, app or local path (`grep -i` for them finds nothing); each public SKILL.md keeps its attribution footer; MANUAL.md and HANDLEIDING.md still describe what the skills do.
 - Notes: both SKILL.md files differ today; the global copies gained the backlog session status (5 Dec) and Craft-only wording (6 Dec). Every item below changes both copies.
 ### B-002 Make documentation part of done for user-facing items  `P2`
 - Added: 2026-12-06 · source: maintainer review 2026-12-06 (docs written in parallel with the app)

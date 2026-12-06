@@ -84,3 +84,9 @@ skills/
 license. You may share and adapt this material, including commercially, as long as
 you **credit Steff VanHaverbeke (CoachSteff)**, link to the license, indicate any
 changes, and license your derivatives under the same terms. See [LICENSE](./LICENSE).
+
+## Author
+
+Designed by CoachSteff (Steff VanHaverbeke). Website: [coachsteff.live](https://coachsteff.live).
+Companion to [Handover & Resume](https://github.com/CoachSteff/handover-skills). The patterns in
+[PATTERNS.md](PATTERNS.md) come from building real apps with AI coding agents.

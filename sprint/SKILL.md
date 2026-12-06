@@ -241,3 +241,8 @@ back, and say so in the sprint review.
 - Do not close or archive live sessions.
 - Do not close an item without evidence on every criterion, or report a status from memory.
 - Do not let a worker take an outward-facing action its brief does not explicitly allow.
+
+---
+
+Designed by CoachSteff (Steff VanHaverbeke). CC BY-SA 4.0: credit Steff VanHaverbeke (CoachSteff)
+and share adaptations under the same licence. Source: https://github.com/CoachSteff/backlog-sprint-skills
