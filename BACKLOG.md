@@ -31,6 +31,12 @@ last_groomed: 2026-12-06
 - Added: 2026-12-06 · source: SOP review, session 261206-witty-carbon
 - Done when: groom has a step: every note in the project's memory or handover that describes a code invariant ("X must stay last", "add every new Y to Z") becomes a backlog item whose Done when is a test that fails when the invariant breaks.
 
+### B-009 Push backlog changes so Tabletop sees them  `P2`
+- Added: 2026-12-06 · source: SOP review (Tabletop reads BACKLOG.md from GitHub; Future Thinking Studio main was 2 commits ahead, so its newest items were invisible there)
+- Done when: a backlog change made by the skill shows up in Tabletop within one refresh.
+- Notes: Steff, 2026-12-06: yes, push straight away. Global skill changed the same day (~/.agents/skills backlog, "Push backlog-only commits"); this repo's copy follows with B-001. Still to check: a change shows in Tabletop after one refresh.
+
+
 ## Open
 ### B-008 Write the pattern down without tool-specific words  `P3`
 - Added: 2026-12-06 · source: SOP review, session 261206-witty-carbon
@@ -38,11 +44,5 @@ last_groomed: 2026-12-06
 - Checked: 2026-12-06, parked by Steff ("let's wait for now").
 
 ## Blocked
-### B-009 Push backlog changes so Tabletop sees them  `P2`
-- Added: 2026-12-06 · source: SOP review (Tabletop reads BACKLOG.md from GitHub; Future Thinking Studio main was 2 commits ahead, so its newest items were invisible there)
-- Done when: a backlog change made by the skill shows up in Tabletop within one refresh.
-- Waiting on: Steff, whether the backlog skill may push its own BACKLOG.md commits to GitHub straight away, or whether pushes stay part of a release.
-- Checked: 2026-12-06
-
 ## Done
 ## Dropped
