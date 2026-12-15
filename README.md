@@ -1,8 +1,21 @@
 # Backlog & Sprint: Planning Skills for AI Agents
 
-A pair of skills for Claude Code and Craft Agents that give a project one honest list of work
+A pair of skills by Steff Vanhaverbeke ([CoachSteff.live](https://coachsteff.live)) for Claude Code and Craft Agents that give a project one honest list of work
 and a disciplined way to get through it. The backlog says **what** still has to be done; the
 sprint says **who** does it and **how** you know it is really done.
+
+<p>
+  <a href="https://github.com/CoachSteff/backlog-sprint-skills/releases"><img alt="Release" src="https://img.shields.io/github/v/release/CoachSteff/backlog-sprint-skills?color=00BFFF&label=release"></a>
+  <a href="LICENSE"><img alt="Licence: CC BY-SA 4.0" src="https://img.shields.io/badge/licence-CC%20BY--SA%204.0-659E2E"></a>
+  <a href="TRADEMARKS.md"><img alt="Brand: all rights reserved" src="https://img.shields.io/badge/brand-all%20rights%20reserved-393939"></a>
+  <a href="CONTRIBUTING.md"><img alt="Purpose: educational example" src="https://img.shields.io/badge/purpose-educational%20example-393939"></a>
+  <a href="CONTRIBUTING.md"><img alt="Contributions: not accepted" src="https://img.shields.io/badge/contributions-not%20accepted-393939"></a>
+  <a href="backlog/SKILL.md"><img alt="Format: SKILL.md" src="https://img.shields.io/badge/format-SKILL.md-393939"></a>
+  <a href="CHANGELOG.md"><img alt="Keep a Changelog" src="https://img.shields.io/badge/changelog-keep%20a%20changelog-393939"></a>
+</p>
+
+> **An example for educational purposes.** These skills are published to learn from. Copy them, fork them and adapt them under the [CC BY-SA 4.0 licence](LICENSE), without the CoachSteff brand ([TRADEMARKS.md](TRADEMARKS.md)). It does not take contributions: issues and pull requests are closed without review ([CONTRIBUTING.md](CONTRIBUTING.md)).
+
 
 Two skills, one contract:
 
@@ -80,16 +93,17 @@ skills/
 - **Claude Code (light mode):** workers are subagents inside your session. Same planning, same
   review, but you only see their reports.
 
-## License
+## Licence
 
 © 2026 Steff Vanhaverbeke (CoachSteff). Licensed under
 [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), a copyleft
 license. You may share and adapt this material, including commercially, as long as
 you **credit Steff Vanhaverbeke (CoachSteff)**, link to the license, indicate any
-changes, and license your derivatives under the same terms. See [LICENSE](./LICENSE).
+changes, and license your derivatives under the same terms. See [LICENSE](./LICENSE). The CoachSteff
+name and marks are not part of the licence, see [TRADEMARKS.md](TRADEMARKS.md).
 
 ## Author
 
-Designed by CoachSteff (Steff Vanhaverbeke). Website: [coachsteff.live](https://coachsteff.live).
+By Steff Vanhaverbeke. Website: [coachsteff.live](https://coachsteff.live).
 Companion to [Handover & Resume](https://github.com/CoachSteff/handover-skills). The patterns in
 [PATTERNS.md](PATTERNS.md) come from building real apps with AI coding agents.
