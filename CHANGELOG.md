@@ -6,6 +6,12 @@ Each line ends with its backlog item.
 
 ## [Unreleased]
 
+## [1.1.1] - 2026-12-15
+
+### Fixed
+
+- `LICENSE` holds the full official CC BY-SA 4.0 legal text, so GitHub recognises the licence. The copyright line names Steff Vanhaverbeke only (B-011).
+
 ## [1.1.0] - 2026-12-15
 
 ### Added
@@ -26,6 +32,7 @@ Each line ends with its backlog item.
 - The `/sprint` skill: takes three to six ready items, briefs a worker for each, checks the result against the criteria and closes the item.
 - `PATTERNS.md`, `MANUAL.md` and its Dutch version `HANDLEIDING.md`, a diagram of how the pieces connect, and the CC BY-SA 4.0 licence.
 
-[Unreleased]: https://github.com/CoachSteff/backlog-sprint-skills/compare/v1.1.0...HEAD
+[Unreleased]: https://github.com/CoachSteff/backlog-sprint-skills/compare/v1.1.1...HEAD
+[1.1.1]: https://github.com/CoachSteff/backlog-sprint-skills/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/CoachSteff/backlog-sprint-skills/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/CoachSteff/backlog-sprint-skills/releases/tag/v1.0.0

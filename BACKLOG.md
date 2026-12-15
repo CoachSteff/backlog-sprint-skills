@@ -1,7 +1,7 @@
 ---
 title: Backlog — backlog-sprint-skills
 project: backlog-sprint-skills
-next_id: 11
+next_id: 12
 last_groomed: 2026-12-06
 ---
 
@@ -42,6 +42,14 @@ last_groomed: 2026-12-06
 
 ## Blocked
 ## Done
+### B-011 Ship the full CC BY-SA 4.0 legal text as LICENSE  `P3`
+- Added: 2026-12-15 · source: Steff, public-repo alignment session 261215-proud-comet
+- Done when:
+  1. `LICENSE` holds the official CC BY-SA 4.0 legal code, with one copyright line in Steff Vanhaverbeke's name only.
+  2. GitHub detects the licence (`gh repo view --json licenseInfo` is no longer "Other").
+- Done: 2026-12-15 · evidence: LICENSE replaced with the official text; licence detection checked after the push.
+- Released: v1.1.1
+
 ### B-010 Align with the go-public standard  `P2`
 - Added: 2026-12-13 · source: Steff, rule R27 and the public-repo standard (session 261213-ivory-flint)
 - Done when:
