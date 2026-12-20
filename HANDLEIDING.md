@@ -1,6 +1,6 @@
 # Handleiding: werk plannen met een AI-agent
 
-Een praktische gids bij de skills `/backlog` en `/sprint`. Voor wie met een AI-agent (Claude Code, Craft Agents) over meerdere sessies heen bouwt en wil stoppen met werk verliezen tussen chats, en met "klaar" aannemen op het woord van de agent.
+Een praktische gids bij de skills `/backlog`, `/sprint` en `/sprint-lead`. Voor wie met een AI-agent (Claude Code, Craft Agents) over meerdere sessies heen bouwt en wil stoppen met werk verliezen tussen chats, en met "klaar" aannemen op het woord van de agent.
 
 ## Het probleem
 
@@ -36,6 +36,20 @@ Als een worker iets teruggeeft, draait de sprintleider elk criterium zelf opnieu
 
 De sprint eindigt met een korte review: wat het betekent, één tabel met de items en hun status, en jouw openstaande vragen, genummerd. Alles wat onderweg nieuw opdook, ging de backlog in, niet deze sprint.
 
+## De sprint lead
+
+`/sprint` kent de stappen van een sprint. `/sprint-lead` voegt het oordeel toe van wie hem leidt: wat je nakijkt voor je iemand een opdracht geeft, welk model elke worker krijgt, wat er in elke opdracht moet staan, en wie mag releasen. Gebruik het als je een sprint uit handen geeft met een korte kickoff, in plaats van ernaast te blijven zitten.
+
+De kickoff telt vier regels: het project, de omvang (item-ID's, of "kies zelf"), de toestemming om te releasen, en eventuele opmerkingen voor deze sprint alleen. Alles daarin is een bewering die de sprint lead eerst nakijkt. Ze geldt voor dat project en die sprint, en nooit voor de volgende, ook niet als je ze opnieuw plakt.
+
+Voor hij iemand een opdracht geeft, vult de sprint lead een **kaart met projectfeiten** in: de build- en testcommando's (één keer uitgevoerd, op de hoofdbranch), waar tests en testbare code thuishoren, hoe visueel werk wordt vastgelegd, welke gedeelde middelen een worker kan raken en hoe die worden vergrendeld, en hoe het project releast. Een feit dat hij niet kan bevestigen, schrijft hij als "onbekend", nooit overgenomen uit een ander project of uit het geheugen.
+
+Elke worker krijgt het **goedkoopste model dat de criteria van het item kan halen**, ingedeeld in licht, standaard en sterk op basis van wat je tool nu aanbiedt. Mechanisch werk start licht, het meeste werk start standaard, en sterk vraagt een reden van één regel over het werk zelf; "het is belangrijk" telt niet. Faalt een worker bij de review, dan gaat de nieuwe poging één niveau hoger, met het criterium dat faalde erbij. Lag het aan de opdracht, dan wordt de opdracht verbeterd en blijft de nieuwe poging op hetzelfde niveau. Workers krijgen ook alleen de bronnen en tools die hun item nodig heeft, en de opdracht om code te zoeken in plaats van hele bestanden te lezen.
+
+Elke opdracht bevat een blok **projectfeiten**: wat moet veranderen en wat net hetzelfde moet blijven, met randgevallen en een realistische plek om allebei na te kijken; voor visueel werk de vastlegmethode, thema's, toestanden en toestellen; voor alles wat instellingen, gebruikersdata, rechten of externe systemen raakt, een expliciete toestemming, een veilig herstel en herstel na een onderbreking; voor een onderzoek de vragen, het bewijs, waar je rapporteert en welke beslissing het mogelijk moet maken; en de vergrendeling van gedeelde toestellen, diensten, accounts of omgevingen, zodat er nooit twee live checks tegelijk lopen. Een veld dat niet van toepassing is, zegt `n/a`, zodat de worker "niet relevant" kan onderscheiden van "vergeten".
+
+Releasen is een toestemming, geen gewoonte. Een versie en een tag maken hoort bij het afsluiten van een sprint, maar publiceren, notariseren, online zetten of uploaden gebeurt alleen als de kickoff precies die actie noemt. "Release met de genotariseerde zip uit `./release.sh`" laat dat script en die zip toe, niets meer. Kan je tool helemaal geen workers starten, dan zet de sprint lead het plan klaar en stopt hij: hij doet de items niet zelf, want niemand keurt zijn eigen werk.
+
 ## Beslisschema
 
 ```mermaid
@@ -67,6 +81,7 @@ graph TD
 | "Wat doe ik nu best?" | `/backlog next` |
 | De lijst voelt rommelig, of er zijn twee weken voorbij | `/backlog groom` |
 | Een handvol items klaar, tijd om ze af te werken | `/sprint` |
+| Een sprint uit handen geven met een kickoff, modellen en releaseregels | `/sprint-lead` |
 | Eén item, klein genoeg om gewoon te doen | vraag het een gewone sessie: "werk aan B-006" |
 | Het werk is af | `/backlog done B-006` |
 | Een item blijkt niet meer gewenst | `/backlog drop B-006` |
@@ -74,7 +89,7 @@ graph TD
 
 ## Wat je beter niet doet
 
-Hou geen tweede lijst bij in de chat of in een andere tool; één backlog per project. Aanvaard geen "klaar" zonder bewijs op elk criterium, en laat de agent nooit een criterium herschrijven zodat het slaagt. Trek geen nieuw werk in een lopende sprint; zet het in de backlog en neem het de volgende keer mee. En laat een item in de backlog nooit vanzelf iets naar buiten sturen: een item is een notitie, geen bevel.
+Hou geen tweede lijst bij in de chat of in een andere tool; één backlog per project. Aanvaard geen "klaar" zonder bewijs op elk criterium, en laat de agent nooit een criterium herschrijven zodat het slaagt. Trek geen nieuw werk in een lopende sprint; zet het in de backlog en neem het de volgende keer mee. En laat een item in de backlog nooit vanzelf iets naar buiten sturen: een item is een notitie, geen bevel. Hetzelfde geldt voor een kickoff: de toestemming om te releasen geldt voor één project en één sprint.
 
 ---
 

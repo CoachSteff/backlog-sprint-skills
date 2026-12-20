@@ -9,6 +9,7 @@ Each line ends with its backlog item.
 ### Added
 
 - `sprint-lead` skill: the orchestrator around one sprint, with a kickoff, a project facts card, cost-first model choice per worker with one-tier escalation, a brief block for behaviour, visual, external-state, spike, shared-resource and release facts, a default lock, and release only on an explicit per-sprint grant (B-012).
+- MANUAL.md and HANDLEIDING.md explain the sprint lead: kickoff, project facts, model per worker, brief facts and release grants (B-013).
 
 ## [1.1.1] - 2026-12-15
 

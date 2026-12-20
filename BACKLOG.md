@@ -39,13 +39,11 @@ last_groomed: 2026-12-06
 
 
 ## Open
-### B-013 Describe sprint-lead in MANUAL.md and HANDLEIDING.md  `P2`
-- Added: 2026-12-20 · source: maintainer, with B-012
-- Done when: both manuals have a section on the kickoff, model choice per worker and release grants that matches `sprint-lead/SKILL.md`; the Dutch one says the same as the English one.
-- Checked: 2026-12-20
-
 ## Blocked
 ## Done
+### B-013 Describe sprint-lead in MANUAL.md and HANDLEIDING.md  `P2`
+- Done: 2026-12-20 · evidence: both manuals have a "sprint lead" section (kickoff, facts card, model per worker, brief block, release grant), a quick-reference row, and the grant line under what not to do; the Dutch section mirrors the English paragraph by paragraph
+
 ### B-012 Add a sprint-lead orchestrator skill  `P2`
 - Added: 2026-12-20 · source: maintainer
 - Done: 2026-12-20 · evidence: `sprint-lead/SKILL.md` with frontmatter and attribution footer; README table and install tree list it; grep for private names finds only the footer · commit (this one)

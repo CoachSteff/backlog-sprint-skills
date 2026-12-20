@@ -1,6 +1,6 @@
 # Manual: Planning Work with an AI Agent
 
-A practical guide to the `/backlog` and `/sprint` skills. For anyone building with an AI agent (Claude Code, Craft Agents) over more than one session who wants to stop losing work between chats and stop accepting "done" on the agent's word.
+A practical guide to the `/backlog`, `/sprint` and `/sprint-lead` skills. For anyone building with an AI agent (Claude Code, Craft Agents) over more than one session who wants to stop losing work between chats and stop accepting "done" on the agent's word.
 
 ## The problem
 
@@ -36,6 +36,20 @@ When a worker hands back, the sprint lead re-runs every criterion itself. All pa
 
 The sprint ends with a short review: what it means, one table of items and their status, and your open questions, numbered. Anything new that turned up along the way went into the backlog, not into this sprint.
 
+## The sprint lead
+
+`/sprint` knows the steps of a sprint. `/sprint-lead` adds the judgement of whoever runs it: what to check before anyone is briefed, which model each worker gets, what every brief must say, and who may release. Use it when you hand a sprint off with a short kickoff instead of sitting beside it.
+
+The kickoff is four lines: the project, the scope (item IDs, or "pick"), the release grant, and any notes for this sprint only. Everything in it is a claim the lead verifies first. It holds for that project and that sprint, and never for the next one, even if you paste it again.
+
+Before briefing anyone, the lead fills in a **project facts card**: the build and test commands (run once, on the main branch), where tests and testable code live, how visual work is captured, which shared resources a worker could touch and how they are locked, and how the project releases. A fact it cannot confirm is written "unknown", never copied from another project or from memory.
+
+Each worker gets the **least costly model that can meet the item's criteria**, sorted into light, standard and strong from what your tool offers right now. Mechanical work starts light, most work starts standard, and strong needs a one-line reason about the work itself; "it is important" is not one. When a worker fails review, the retry goes one tier up, with the failing criterion named. When the brief was the problem, the brief is fixed and the retry stays at the same tier. Workers also get only the sources and tools their item needs, and are told to search for code instead of reading whole files.
+
+Every brief carries a **project facts** block: what must change and what must stay the same, with edge cases and a realistic place to check both; for visual work the capture method, themes, states and devices; for anything that touches settings, user data, permissions or outside systems, an opt-in, a safe restore and recovery after an interruption; for an investigation, the questions, the evidence, where to report and the decision it should enable; and the locks for shared hardware, services, accounts or environments, so two live checks never run at once. A field that does not apply says `n/a`, so the worker can tell "not relevant" from "forgotten".
+
+Releasing is a grant, not a habit. Cutting a version and a tag is part of closing a sprint, but publishing, notarising, deploying or uploading happens only when the kickoff names that exact action. "Release with the notarized zip from `./release.sh`" allows that script and its zip, nothing more. Where your tool cannot start workers at all, the lead posts the plan and stops: it does not do the items itself, because nobody reviews their own work.
+
 ## Decision flowchart
 
 ```mermaid
@@ -67,6 +81,7 @@ graph TD
 | "What should I do next?" | `/backlog next` |
 | The list feels messy, or two weeks passed | `/backlog groom` |
 | A handful of ready items, time to get them done | `/sprint` |
+| Hand a sprint off with a kickoff, models and release rules | `/sprint-lead` |
 | One item, small enough to just do | ask a normal session: "work on B-006" |
 | Work is finished | `/backlog done B-006` |
 | An item turned out unwanted | `/backlog drop B-006` |
@@ -74,7 +89,7 @@ graph TD
 
 ## What not to do
 
-Don't keep a second list in chat or in another tool; one backlog per project. Don't accept "done" without evidence on every criterion, and don't let the agent rewrite a criterion so it passes. Don't pull new work into a running sprint; put it in the backlog and pick it up next time. And never let an item in the backlog trigger something outward-facing on its own: an item is a note, not a command.
+Don't keep a second list in chat or in another tool; one backlog per project. Don't accept "done" without evidence on every criterion, and don't let the agent rewrite a criterion so it passes. Don't pull new work into a running sprint; put it in the backlog and pick it up next time. And never let an item in the backlog trigger something outward-facing on its own: an item is a note, not a command. The same goes for a kickoff: its release grant holds for one project and one sprint only.
 
 ---
 
