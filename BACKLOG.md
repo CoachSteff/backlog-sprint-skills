@@ -43,10 +43,12 @@ last_groomed: 2026-12-06
 ## Done
 ### B-013 Describe sprint-lead in MANUAL.md and HANDLEIDING.md  `P2`
 - Done: 2026-12-20 · evidence: both manuals have a "sprint lead" section (kickoff, facts card, model per worker, brief block, release grant), a quick-reference row, and the grant line under what not to do; the Dutch section mirrors the English paragraph by paragraph
+- Released: v1.2.0
 
 ### B-012 Add a sprint-lead orchestrator skill  `P2`
 - Added: 2026-12-20 · source: maintainer
-- Done: 2026-12-20 · evidence: `sprint-lead/SKILL.md` with frontmatter and attribution footer; README table and install tree list it; grep for private names finds only the footer · commit (this one)
+- Done: 2026-12-20 · evidence: `sprint-lead/SKILL.md` with frontmatter and attribution footer; README table and install tree list it; grep for private names finds only the footer · commit 497aff3
+- Released: v1.2.0
 
 ### B-011 Ship the full CC BY-SA 4.0 legal text as LICENSE  `P3`
 - Added: 2026-12-15 · source: Steff, public-repo alignment session 261215-proud-comet

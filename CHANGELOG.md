@@ -6,6 +6,8 @@ Each line ends with its backlog item.
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-20
+
 ### Added
 
 - `sprint-lead` skill: the orchestrator around one sprint, with a kickoff, a project facts card, cost-first model choice per worker with one-tier escalation, a brief block for behaviour, visual, external-state, spike, shared-resource and release facts, a default lock, and release only on an explicit per-sprint grant (B-012).
@@ -37,7 +39,8 @@ Each line ends with its backlog item.
 - The `/sprint` skill: takes three to six ready items, briefs a worker for each, checks the result against the criteria and closes the item.
 - `PATTERNS.md`, `MANUAL.md` and its Dutch version `HANDLEIDING.md`, a diagram of how the pieces connect, and the CC BY-SA 4.0 licence.
 
-[Unreleased]: https://github.com/CoachSteff/backlog-sprint-skills/compare/v1.1.1...HEAD
+[Unreleased]: https://github.com/CoachSteff/backlog-sprint-skills/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/CoachSteff/backlog-sprint-skills/compare/v1.1.1...v1.2.0
 [1.1.1]: https://github.com/CoachSteff/backlog-sprint-skills/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/CoachSteff/backlog-sprint-skills/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/CoachSteff/backlog-sprint-skills/releases/tag/v1.0.0
