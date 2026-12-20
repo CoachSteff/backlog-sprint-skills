@@ -17,12 +17,13 @@ sprint says **who** does it and **how** you know it is really done.
 > **An example for educational purposes.** These skills are published to learn from. Copy them, fork them and adapt them under the [CC BY-SA 4.0 licence](LICENSE), without the CoachSteff brand ([TRADEMARKS.md](TRADEMARKS.md)). It does not take contributions: issues and pull requests are closed without review ([CONTRIBUTING.md](CONTRIBUTING.md)).
 
 
-Two skills, one contract:
+Three skills, one contract:
 
 | Skill | Command | What it does |
 |---|---|---|
 | **Backlog** | `/backlog` | Keeps `BACKLOG.md` in your project: captures items with hard "done when" criteria, grooms them, and closes them only with evidence. |
 | **Sprint** | `/sprint` | Takes three to six items from the backlog, sharpens their criteria, hands each to a worker, checks the result against the criteria and closes the item. |
+| **Sprint Lead** | `/sprint-lead` | The orchestrator around a sprint: a short kickoff, verified project facts, the cheapest model that can do each item (one step up after a failed review), what every worker brief must carry, locks for shared resources, and release only on an explicit grant. |
 
 They are the natural next step after [Handover & Resume](https://github.com/CoachSteff/handover-skills),
 which carry a session across a boundary. Together the three answer three different questions:
@@ -70,7 +71,7 @@ sprint.
 
 ## Install
 
-Drop both folders into your agent's `skills/` directory:
+Drop the folders into your agent's `skills/` directory:
 
 - **Claude Code:** `~/.claude/skills/` (global) or `.claude/skills/` (per project)
 - **Craft Agents:** your workspace's `skills/` folder
@@ -80,7 +81,10 @@ skills/
 ├── backlog/
 │   ├── SKILL.md
 │   └── icon.svg
-└── sprint/
+├── sprint/
+│   ├── SKILL.md
+│   └── icon.svg
+└── sprint-lead/
     ├── SKILL.md
     └── icon.svg
 ```
