@@ -1,11 +1,20 @@
 ---
 title: Backlog — backlog-sprint-skills
 project: backlog-sprint-skills
-next_id: 15
+next_id: 16
 last_groomed: 2026-12-06
 ---
 
 ## Doing
+### B-015 Teach layered orchestration: coordinator, lead, sprint sessions, workers  `P1`
+- Added: 2026-12-21 · source: maintainer, after a long multi-lane run on a real app worked well (one coordinator, one lead, five parallel sprint sessions, one worker per item)
+- Done when:
+  1. A new `sprint-coordinator` skill (frontmatter, icon, attribution footer) describes the layer above several leads and never builds, edits a backlog or ships.
+  2. `sprint-lead` has the shape choice (one sprint, lanes, coordinated) and the lanes section; `sprint` has "As a sprint session" and the rule on square-bracket skill mentions in messages; both match the maintainer's working copies except the documented public-edition wording.
+  3. PATTERNS.md names the layers and adds the patterns behind them; MANUAL.md and HANDLEIDING.md explain the layers paragraph by paragraph alike; README lists the fourth skill and the install tree shows it.
+  4. `grep -iE` for the maintainer's private names, apps, machines and local paths finds nothing outside the attribution footers; no em dashes in the new text.
+  5. CHANGELOG entry and release v1.3.0 with tag.
+- Started: 2026-12-21
 ## Ready
 
 ### B-001 Bring this repo's skills in line with the global copies  `P1`
