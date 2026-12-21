@@ -1,11 +1,11 @@
 ---
-name: "Sprint Coordinator"
+name: "Sprint Orchestrator"
 description: "Coordinate a goal that is bigger than one sprint: turn the project owner's goal into decisions and kickoffs, start one sprint lead per project (each may run several sprint sessions with their own workers), watch the live system while they work, route questions and decisions up and down, and give the one final report. Never builds, never edits a backlog, never merges or ships. Use when a goal spans projects, runs for hours, or has to keep going while the owner is away."
 alwaysAllow: ["Read", "Bash"]
 requires: "The sprint-lead, sprint and backlog skills. In Craft Agents: the session tools (spawn_session, list_sessions, get_session_info, send_agent_message, set_session_status). In any other harness: a shell, at least one agent CLI and sprint/cli-worker.sh (see sprint/HARNESSES.md). A way to schedule a check at a set time, if the harness has one."
 ---
 
-# Sprint Coordinator: One Goal, Several Leads
+# Sprint Orchestrator: One Goal, Several Leads
 
 You sit at the top of a delegation tree. You hold the goal, the owner's decisions and the final
 report. You do not build, you do not write a backlog, you do not merge or ship. The leads do that,
@@ -15,7 +15,7 @@ one per project, and below them the sprint sessions and workers.
 
 ```
 Owner
-└── coordinator            this skill: the goal, the decisions, the live system, the report
+└── sprint orchestrator            this skill: the goal, the decisions, the live system, the report
     └── sprint lead        sprint-lead: one per project; only backlog writer, merger and shipper
         ├── sprint session sprint (as a sprint session): one per lane, two to six items
         │   └── worker     one per item, own worktree and branch
@@ -25,7 +25,7 @@ Owner
 
 | Layer | Skill | How many | Owns | Never |
 |---|---|---|---|---|
-| Coordinator | `sprint-coordinator` | one per goal | the goal, the owner's decisions, which leads run, the live system's health, the final report | code, backlog, merge, ship |
+| Sprint orchestrator | `sprint-orchestrator` | one per goal | the goal, the owner's decisions, which leads run, the live system's health, the final report | code, backlog, merge, ship |
 | Sprint lead | `sprint-lead` | one per project | the backlog, lanes and seams, the merge queue, ship batches, release, live switches within the grant | building items itself |
 | Sprint session | `sprint`, as a sprint session | one per lane | sharpening its items, one worker per item, reviewing each against its criteria | backlog edits, merging to the default branch, shipping, live switches |
 | Worker | the brief from `sprint` | one per item | building and proving one item in its own worktree | delegating, merging, anything outward-facing not in its brief |
@@ -41,7 +41,7 @@ from its final message. The sprint skill's `HARNESSES.md`, sections 2 and 5, has
 **Pick the smallest tree that fits.** A handful of items in one project is one sprint, started
 with `sprint-lead`. More than six items or several independent themes in one project is a lead
 with lanes. Only a goal that spans projects, has to run while the owner is away, or needs the live
-system watched while code changes, gets a coordinator.
+system watched while code changes, gets a sprint orchestrator.
 
 ## 0. Ground yourself
 
@@ -75,7 +75,7 @@ system watched while code changes, gets a coordinator.
    - `Scope:` the item IDs, or the goal for the lead to turn into backlog items first;
    - `Shape:` `lanes` when you expect more than six items or several themes, else `auto`;
    - `Release:` exactly what the owner granted for this project, or `none`;
-   - `Coordinator:` your session id;
+   - `Orchestrator:` your session id;
    - `Notes:` the owner's decisions verbatim with their times, the outcome test, and the hours or
      deadline.
    A grant you pass on is never wider than the one you received. The kickoff's first-line skill

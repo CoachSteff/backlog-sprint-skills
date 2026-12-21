@@ -1,6 +1,6 @@
 # Harnesses: running the sprint skills outside Craft Agents
 
-The `backlog`, `sprint`, `sprint-lead` and `sprint-coordinator` skills are written against Craft
+The `backlog`, `sprint`, `sprint-lead` and `sprint-orchestrator` skills are written against Craft
 Agents' session tools. This file says what each of those tools becomes in another harness, so the
 same skills run in Claude Code, Codex, Antigravity, Mistral Vibe and Gemini CLI. Read it at step 0
 whenever `spawn_session` is not in your tool list. `<skills>` below is the folder you installed these
@@ -101,14 +101,14 @@ Known traps, each seen in that test:
    <worktree name>` and wait again for the rest.
 6. **Close** as in `sprint` step 6. Run dirs stay until the worktree sweep; delete neither by hand.
 
-## 5. Lanes and coordinators outside Craft Agents
+## 5. Lanes and sprint orchestrators outside Craft Agents
 
 A sprint session or a lead is just another CLI process: write its brief or kickoff to a file and
 start it with `cli-worker.sh start` in the project's working directory (not a worktree). It runs
 the sprint skill in CLI mode itself and starts its own workers. It cannot message you while it
 runs, so it reports by ending its turn: `ready to merge:` lines, proposed items and questions are
-its final message, and you read them from its `.last`. A coordinator gives each lead its own run
-dir and waits on them the same way. Keep the tree shallow outside Craft Agents: coordinator, lead,
+its final message, and you read them from its `.last`. A sprint orchestrator gives each lead its own run
+dir and waits on them the same way. Keep the tree shallow outside Craft Agents: sprint orchestrator, lead,
 worker, and lanes only when a lead has more than six items.
 
 ---

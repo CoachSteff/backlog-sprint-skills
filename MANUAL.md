@@ -50,7 +50,7 @@ Every brief carries a **project facts** block: what must change and what must st
 
 Releasing is a grant, not a habit. Cutting a version and a tag is part of closing a sprint, but publishing, notarising, deploying or uploading happens only when the kickoff names that exact action. "Release with the notarized zip from `./release.sh`" allows that script and its zip, nothing more. Where your tool cannot start workers at all, the lead posts the plan and stops: it does not do the items itself, because nobody reviews their own work.
 
-## Bigger work: lanes and a coordinator
+## Bigger work: lanes and a sprint orchestrator
 
 A single lead with a worker per item handles up to six items on one theme. When the work is bigger, add layers, but only the ones you need.
 
@@ -58,9 +58,9 @@ A single lead with a worker per item handles up to six items on one theme. When 
 
 Two rules keep the lanes from colliding. **Seams first**: when two lanes need the same new piece (a shared type, a table, a contract), one small change ships that piece before either lane builds on it. And **ship in batches**: one ship at a time, the fast checks before every merge, the slow full test suite once per batch, then a smoke check. A defect in something just shipped does not wait for a lane: the lead gives it a worker of its own and puts it in the next batch.
 
-**A coordinator.** When a goal spans several projects, or has to keep running while you are away, start `/sprint-coordinator`. It turns your goal into an outcome with a test ("by tonight, every channel publishes without my tap"), asks you the decisions only you can take in one numbered batch before you leave, and starts one sprint lead per project with those decisions in its kickoff. While the leads work, it watches the live system rather than the code, passes problems to the right lead as findings, answers the leads' questions from your recorded decisions, and gives you one final report. It never builds, never edits a backlog and never ships.
+**A sprint orchestrator.** When a goal spans several projects, or has to keep running while you are away, start `/sprint-orchestrator`. It turns your goal into an outcome with a test ("by tonight, every channel publishes without my tap"), asks you the decisions only you can take in one numbered batch before you leave, and starts one sprint lead per project with those decisions in its kickoff. While the leads work, it watches the live system rather than the code, passes problems to the right lead as findings, answers the leads' questions from your recorded decisions, and gives you one final report. It never builds, never edits a backlog and never ships.
 
-Every layer reports to the one above it, and nobody polls: workers to their sprint session, sprint sessions to the lead, leads to the coordinator. Since a child that stalls or crashes never reports, each parent arms one scheduled watchdog that checks all its children every half hour and wakes the parent only when one needs it. Lanes and coordinators work in Craft Agents, and in every other tool when the workers run as background agent processes rather than as subagents, because a subagent cannot reliably start subagents of its own. One practical warning: messages between sessions are read like your own messages, so a skill mention written in square brackets inside a hand-back is treated as a command. Agents name skills in plain words instead.
+Every layer reports to the one above it, and nobody polls: workers to their sprint session, sprint sessions to the lead, leads to the sprint orchestrator. Since a child that stalls or crashes never reports, each parent arms one scheduled watchdog that checks all its children every half hour and wakes the parent only when one needs it. Lanes and sprint orchestrators work in Craft Agents, and in every other tool when the workers run as background agent processes rather than as subagents, because a subagent cannot reliably start subagents of its own. One practical warning: messages between sessions are read like your own messages, so a skill mention written in square brackets inside a hand-back is treated as a command. Agents name skills in plain words instead.
 
 ## Decision flowchart
 
@@ -95,7 +95,7 @@ graph TD
 | A handful of ready items, time to get them done | `/sprint` |
 | Hand a sprint off with a kickoff, models and release rules | `/sprint-lead` |
 | More than six items, or several themes at once in one project | `/sprint-lead` with `Shape: lanes` |
-| A goal across projects, or one that must run while you are away | `/sprint-coordinator` |
+| A goal across projects, or one that must run while you are away | `/sprint-orchestrator` |
 | One item, small enough to just do | ask a normal session: "work on B-006" |
 | Work is finished | `/backlog done B-006` |
 | An item turned out unwanted | `/backlog drop B-006` |

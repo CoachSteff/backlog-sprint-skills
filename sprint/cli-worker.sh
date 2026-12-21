@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Start a sprint worker as a headless agent CLI, or wait for workers started this way.
-# Used by the sprint, sprint-lead and sprint-coordinator skills in CLI mode (see HARNESSES.md).
+# Used by the sprint, sprint-lead and sprint-orchestrator skills in CLI mode (see HARNESSES.md).
 #
 #   cli-worker.sh start <harness> <workdir> <brief-file> <run-dir> [model]
 #   cli-worker.sh wait  <run-dir> [timeout-minutes]

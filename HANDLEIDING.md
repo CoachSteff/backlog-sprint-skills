@@ -50,7 +50,7 @@ Elke opdracht bevat een blok **projectfeiten**: wat moet veranderen en wat net h
 
 Releasen is een toestemming, geen gewoonte. Een versie en een tag maken hoort bij het afsluiten van een sprint, maar publiceren, notariseren, online zetten of uploaden gebeurt alleen als de kickoff precies die actie noemt. "Release met de genotariseerde zip uit `./release.sh`" laat dat script en die zip toe, niets meer. Kan je tool helemaal geen workers starten, dan zet de sprint lead het plan klaar en stopt hij: hij doet de items niet zelf, want niemand keurt zijn eigen werk.
 
-## Groter werk: lanes en een coördinator
+## Groter werk: lanes en een sprint-orchestrator
 
 Eén sprint lead met een worker per item kan tot zes items over één thema aan. Is het werk groter, dan voeg je lagen toe, maar alleen die je nodig hebt.
 
@@ -58,9 +58,9 @@ Eén sprint lead met een worker per item kan tot zes items over één thema aan.
 
 Twee regels houden de lanes uit elkaars vaarwater. **Eerst de naad**: hebben twee lanes hetzelfde nieuwe stuk nodig (een gedeeld type, een tabel, een contract), dan gaat dat stuk eerst live in een kleine wijziging, voor een van beide lanes erop bouwt. En **live zetten in batches**: één keer tegelijk, de snelle checks voor elke merge, de trage volledige testsuite één keer per batch, daarna een rooktest. Een fout in iets dat net live ging, wacht niet op een lane: de sprint lead geeft ze een eigen worker en neemt ze mee in de volgende batch.
 
-**Een coördinator.** Loopt een doel over meerdere projecten, of moet het blijven draaien terwijl jij weg bent, start dan `/sprint-coordinator`. Die maakt van je doel een resultaat met een test ("vanavond publiceert elk kanaal zonder dat ik moet tikken"), stelt je de beslissingen die alleen jij kan nemen in één genummerde reeks voor je vertrekt, en start per project een sprint lead met die beslissingen in de kickoff. Terwijl de sprint leads werken, bewaakt hij het echte systeem in plaats van de code, geeft hij problemen als bevinding door aan de juiste sprint lead, beantwoordt hij hun vragen vanuit jouw vastgelegde beslissingen, en geeft hij jou één eindverslag. Hij bouwt nooit, schrijft nooit in een backlog en zet nooit iets live.
+**Een sprint-orchestrator.** Loopt een doel over meerdere projecten, of moet het blijven draaien terwijl jij weg bent, start dan `/sprint-orchestrator`. Die maakt van je doel een resultaat met een test ("vanavond publiceert elk kanaal zonder dat ik moet tikken"), stelt je de beslissingen die alleen jij kan nemen in één genummerde reeks voor je vertrekt, en start per project een sprint lead met die beslissingen in de kickoff. Terwijl de sprint leads werken, bewaakt hij het echte systeem in plaats van de code, geeft hij problemen als bevinding door aan de juiste sprint lead, beantwoordt hij hun vragen vanuit jouw vastgelegde beslissingen, en geeft hij jou één eindverslag. Hij bouwt nooit, schrijft nooit in een backlog en zet nooit iets live.
 
-Elke laag rapporteert aan de laag erboven, en niemand blijft pollen: workers aan hun sprintsessie, sprintsessies aan de sprint lead, sprint leads aan de coördinator. Omdat een kind dat vastloopt of crasht nooit iets meldt, zet elke ouder één geplande waakhond die al zijn kinderen elk half uur nakijkt en de ouder alleen wekt als er een hem nodig heeft. Lanes en een coördinator werken in Craft Agents, en in elke andere tool zodra de workers als achtergrond-agents draaien in plaats van als subagents, want een subagent kan zelf niet betrouwbaar subagents starten. Eén praktische waarschuwing: berichten tussen sessies worden gelezen zoals jouw eigen berichten, dus een skill-vermelding tussen vierkante haken in een terugmelding wordt als opdracht uitgevoerd. Agents noemen skills daarom in gewone woorden.
+Elke laag rapporteert aan de laag erboven, en niemand blijft pollen: workers aan hun sprintsessie, sprintsessies aan de sprint lead, sprint leads aan de sprint-orchestrator. Omdat een kind dat vastloopt of crasht nooit iets meldt, zet elke ouder één geplande waakhond die al zijn kinderen elk half uur nakijkt en de ouder alleen wekt als er een hem nodig heeft. Lanes en een sprint-orchestrator werken in Craft Agents, en in elke andere tool zodra de workers als achtergrond-agents draaien in plaats van als subagents, want een subagent kan zelf niet betrouwbaar subagents starten. Eén praktische waarschuwing: berichten tussen sessies worden gelezen zoals jouw eigen berichten, dus een skill-vermelding tussen vierkante haken in een terugmelding wordt als opdracht uitgevoerd. Agents noemen skills daarom in gewone woorden.
 
 ## Beslisschema
 
@@ -95,7 +95,7 @@ graph TD
 | Een handvol items klaar, tijd om ze af te werken | `/sprint` |
 | Een sprint uit handen geven met een kickoff, modellen en releaseregels | `/sprint-lead` |
 | Meer dan zes items, of meerdere thema's tegelijk in één project | `/sprint-lead` met `Shape: lanes` |
-| Een doel over projecten heen, of een dat moet doorlopen terwijl jij weg bent | `/sprint-coordinator` |
+| Een doel over projecten heen, of een dat moet doorlopen terwijl jij weg bent | `/sprint-orchestrator` |
 | Eén item, klein genoeg om gewoon te doen | vraag het een gewone sessie: "werk aan B-006" |
 | Het werk is af | `/backlog done B-006` |
 | Een item blijkt niet meer gewenst | `/backlog drop B-006` |

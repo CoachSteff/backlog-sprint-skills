@@ -22,7 +22,7 @@ says where.
 | Role | Who | Owns |
 |---|---|---|
 | Product owner | the person who owns the project | what matters, what goes out, every decision only a person can take |
-| Coordinator | one agent session per goal, only when the goal is big | the goal, the owner's decisions, which leads run, the live system's health, the final report |
+| Sprint orchestrator | one agent session per goal, only when the goal is big | the goal, the owner's decisions, which leads run, the live system's health, the final report |
 | Lead | one agent session per project | picking items, writing briefs, the backlog, merging, shipping, closing items |
 | Sprint session | one agent session per lane, only when a lead runs several sprints | sharpening its lane's items, briefing and reviewing their workers |
 | Worker | one agent session per item | building one item in isolation, then reporting back |
@@ -188,7 +188,7 @@ reliable information.
 One lead with workers handles up to six items on one theme. More items, or several themes that
 can move independently, get **lanes**: the lead runs one sprint session per lane, and each sprint
 session runs its own workers. A goal that spans projects, runs for hours, or must keep going while
-the owner is away gets a **coordinator** above the leads. In one real run, a coordinator, one lead
+the owner is away gets a **sprint orchestrator** above the leads. In one real run, a sprint orchestrator, one lead
 and five lanes shipped two dozen merged changes in a morning, while the owner was away for the day.
 
 ### E2. One owner for every shared thing
@@ -208,18 +208,18 @@ once per batch, not once per change, followed by a smoke check, and the batch's 
 into each item. Merges that arrive while a ship runs go into the next batch.
 
 ### E5. Each layer reports to the one above it
-Workers hand back to their sprint session, sprint sessions to the lead, leads to the coordinator,
-the coordinator to the owner. Questions travel up the same way, and only what nobody below can
+Workers hand back to their sprint session, sprint sessions to the lead, leads to the sprint orchestrator,
+the sprint orchestrator to the owner. Questions travel up the same way, and only what nobody below can
 answer reaches the owner, in one numbered batch. Nobody polls: a status change or a message wakes
 the parent, and every return starts with a live check of the children. Because a child that
 stalls or crashes never rings, each parent also arms one scheduled watchdog over all its children:
 a one-off check that messages the parent as soon as a child needs it, and otherwise reschedules
 itself quietly. One per parent, never one per child.
 
-### E6. The coordinator watches the real thing
-While the leads change code, the coordinator checks that the system they change still works in
+### E6. The sprint orchestrator watches the real thing
+While the leads change code, the sprint orchestrator checks that the system they change still works in
 real life: is something planned for today, did the last ship stay healthy, is the machine
-overloaded. A problem becomes a finding for the lead, who files it as an item. The coordinator
+overloaded. A problem becomes a finding for the lead, who files it as an item. The sprint orchestrator
 never fixes code itself.
 
 ### E7. Mind the machine and the messages

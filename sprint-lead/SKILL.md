@@ -16,7 +16,7 @@ who merges, ships and releases, and how you report.
 
 | Skill | Owns |
 |---|---|
-| `sprint-coordinator` | **the goal** above several leads: decisions, the live system, the final report |
+| `sprint-orchestrator` | **the goal** above several leads: decisions, the live system, the final report |
 | `backlog` | **what**: the items, their criteria and evidence |
 | `sprint` | **the steps**: pick, survey, label, delegate, review, close |
 | `sprint-lead` | **the orchestrator**: kickoff inputs, project facts, model per worker, briefs, locks, release authority, the review |
@@ -39,12 +39,12 @@ Scope: <item IDs, or "pick"> (pick: Doing first, then Ready by priority, three t
 Release: <none | the exact command or process, e.g. "release with the notarized zip from ./release.sh">
                            (none: version and tag only, publish nothing)
 Shape: <auto | one | lanes>  (auto: section 3b decides)
-Coordinator: <session id, or none> (none: you report to the owner)
+Orchestrator: <session id, or none> (none: you report to the owner; older kickoffs call this field Coordinator)
 Notes: <constraints for this sprint only>
 ```
 
 The skill mention on the kickoff's first line is the **only** place a square-bracket skill
-mention belongs: it is what starts a lead, whether the owner types it or a coordinator spawns you with
+mention belongs: it is what starts a lead, whether the owner types it or a sprint orchestrator spawns you with
 it. Never repeat it, or any other bracketed mention, in a brief, hand-back or message you send.
 A sprint session or worker that receives it loads that skill and starts acting as a second lead.
 When you refer to the kickoff, write "the sprint-lead kickoff" in plain words.
@@ -113,17 +113,17 @@ missing workers: the lead reviews, and nobody reviews their own work.
 |---|---|---|
 | One sprint | up to six items, one theme | you, then one worker per item |
 | Lanes | more than six items, or two or more themes that can move independently | you, then one sprint session per lane, then one worker per item (section 6) |
-| Coordinated | the goal spans projects, or must run while the owner is away with the live system watched | a coordinator above you (`sprint-coordinator`); you are one of its leads, in either shape |
+| Orchestrated | the goal spans projects, or must run while the owner is away with the live system watched | a sprint orchestrator above you (`sprint-orchestrator`); you are one of its leads, in either shape |
 
 Write the shape in the plan. Lanes need full or CLI mode (HARNESSES.md section 5): a harness
 subagent cannot reliably start subagents of its own, so in light mode run the lanes one after
 another as single sprints.
 
-When a coordinator started you (`Coordinator:` in the kickoff), you report to it: questions,
+When a sprint orchestrator started you (`Orchestrator:` in the kickoff), you report to it: questions,
 findings that belong to another project, and your review go to it with `send_agent_message`, and
 you set `needs-review` on yourself when the review is posted. The owner's answers reach you
 through it, verbatim and with their time. Started as a CLI process outside Craft Agents, you have
-no messages: everything for the coordinator goes into your final message, which is your review.
+no messages: everything for the sprint orchestrator goes into your final message, which is your review.
 
 ## 4. Model per worker: cost first, step up on failure
 

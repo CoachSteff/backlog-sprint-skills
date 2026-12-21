@@ -5,10 +5,10 @@
 # and one instruction to read the real SKILL.md. Run it again after every update; it is idempotent
 # and removes pointers whose skill is gone.
 #
-#   vibe-pointers.sh <skills-dir> [slug ...]     default slugs: backlog sprint sprint-lead sprint-coordinator
+#   vibe-pointers.sh <skills-dir> [slug ...]     default slugs: backlog sprint sprint-lead sprint-orchestrator
 set -eu
 src=$(cd "${1:?skills dir, for example ~/.agents/skills}" && pwd); shift
-[ $# -gt 0 ] && slugs="$*" || slugs="backlog sprint sprint-lead sprint-coordinator"
+[ $# -gt 0 ] && slugs="$*" || slugs="backlog sprint sprint-lead sprint-orchestrator"
 SRC="$src" LIST="$slugs" OUT="${VIBE_HOME:-$HOME/.vibe}/skills" python3 - <<'PY'
 import os, re, json, pathlib
 src, out = pathlib.Path(os.environ["SRC"]), pathlib.Path(os.environ["OUT"])

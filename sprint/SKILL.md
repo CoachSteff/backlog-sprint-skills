@@ -29,7 +29,7 @@ sprint goes into the backlog, not into this sprint.
 
 **Bigger work gets layers.** The `sprint-lead` skill wraps these steps for one project, and can
 run several sprints at once, each as a **sprint session** running this skill under the lead (next
-section). Above several leads sits the `sprint-coordinator` skill.
+section). Above several leads sits the `sprint-orchestrator` skill.
 
 ## As a sprint session
 
