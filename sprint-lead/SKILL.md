@@ -108,6 +108,13 @@ in another project or on another Mac, and use only those the project allows.
    - *strong* at the start only with a reason you can write in one line that is about the work, not
      its importance: a change across several subsystems with no tests to lean on, concurrency or
      security logic, an investigation that earlier attempts failed. "It is P1" is not a reason.
+   - *strongest, always*, for any app-window check: an item whose `Done when` asks for
+     screenshots or a visual check of an app's windows. The worker runs on the strongest model the
+     harness lists from attempt 1, and so does the review of those screenshots: if you are not on
+     that model yourself, hand the screenshot review to a check on it rather than judging the
+     images yourself. Cost-first does not apply here: mid-tier models have been seen passing
+     screenshots that showed defects. No strong model available: say so in the plan and mark the
+     visual criteria unverified, never passed.
 3. **Reasoning level** follows the same rule: `low` or `medium` by default; higher only with the
    same kind of one-line reason.
 4. **On a failed review, retry one tier higher**, never two, with a brief that names the failing

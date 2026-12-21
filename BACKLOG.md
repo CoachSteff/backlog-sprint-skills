@@ -1,7 +1,7 @@
 ---
 title: Backlog — backlog-sprint-skills
 project: backlog-sprint-skills
-next_id: 14
+next_id: 15
 last_groomed: 2026-12-06
 ---
 
@@ -41,6 +41,11 @@ last_groomed: 2026-12-06
 ## Open
 ## Blocked
 ## Done
+### B-014 Run app-window and screenshot checks on the strongest model  `P2`
+- Added: 2026-12-21 · source: maintainer, after mid-tier workers missed screenshot defects
+- Done: 2026-12-21 · evidence: sprint-lead section 4 names the exception, its review rule and the no-strong-model fallback; MANUAL.md and HANDLEIDING.md say the same in one sentence each
+- Released: v1.2.1
+
 ### B-013 Describe sprint-lead in MANUAL.md and HANDLEIDING.md  `P2`
 - Done: 2026-12-20 · evidence: both manuals have a "sprint lead" section (kickoff, facts card, model per worker, brief block, release grant), a quick-reference row, and the grant line under what not to do; the Dutch section mirrors the English paragraph by paragraph
 - Released: v1.2.0
