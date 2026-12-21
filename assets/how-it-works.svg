@@ -1,80 +1,129 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080" font-family="Aptos, Inter, 'Helvetica Neue', Arial, sans-serif">
 <defs>
-  <linearGradient id="bar" x1="0" x2="1" y1="0" y2="0">
-    <stop offset="0" stop-color="#F37A21"/><stop offset="0.35" stop-color="#AED002"/>
-    <stop offset="0.7" stop-color="#00BFFF"/><stop offset="1" stop-color="#00BFFF"/>
-  </linearGradient>
-  <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#C2BDB6"/></marker>
-  <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#00BFFF"/></marker>
+  <linearGradient id="brand-bar" x1="0" x2="1" y1="0" y2="0"><stop offset="0.00" stop-color="#F37A21"/><stop offset="0.35" stop-color="#AED002"/><stop offset="0.70" stop-color="#00BFFF"/><stop offset="1" stop-color="#00BFFF"/></linearGradient>
+  <marker id="arrow-text" viewBox="0 0 8 8" refX="8" refY="4.0"
+          markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M0,0 L8,4.0 L0,8 z" fill="#FBF9F6"/>
+  </marker>
+  <marker id="arrow-accent" viewBox="0 0 8 8" refX="8" refY="4.0"
+          markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M0,0 L8,4.0 L0,8 z" fill="#00BFFF"/>
+  </marker>
+  <marker id="arrow-border" viewBox="0 0 8 8" refX="8" refY="4.0"
+          markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+    <path d="M0,0 L8,4.0 L0,8 z" fill="#C2BDB6"/>
+  </marker>
 </defs>
 <rect width="1920" height="1080" fill="#393939"/>
-<rect x="0" y="0" width="1920" height="10" fill="url(#bar)"/>
-<text x="192" y="152" font-family="'Grenadine MVB', 'Arial Black', sans-serif" font-size="60" font-weight="900" font-style="italic" fill="#FBF9F6">BACKLOG AND <tspan fill="#00BFFF">SPRINT</tspan></text>
-<path d="M 384 360 L 384 466" fill="none" stroke="#C2BDB6" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/><rect x="349.2" y="398" width="69.6" height="32" rx="16" fill="#2B2B2B"/><text x="384" y="420" font-family="Aptos, Inter, system-ui, sans-serif" font-size="17" font-weight="600" fill="#FBF9F6" text-anchor="middle">asks</text>
-<path d="M 576 540 L 766 540" fill="none" stroke="#C2BDB6" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/><rect x="627.8" y="524" width="88.4" height="32" rx="16" fill="#2B2B2B"/><text x="672" y="546" font-family="Aptos, Inter, system-ui, sans-serif" font-size="17" font-weight="600" fill="#FBF9F6" text-anchor="middle">writes</text>
-<path d="M 1152 540 L 1342 540" fill="none" stroke="#C2BDB6" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/><rect x="1180.3" y="524" width="135.4" height="32" rx="16" fill="#2B2B2B"/><text x="1248" y="546" font-family="Aptos, Inter, system-ui, sans-serif" font-size="17" font-weight="600" fill="#FBF9F6" text-anchor="middle">ready items</text>
-<path d="M 1536 612 L 1536 718" fill="none" stroke="#C2BDB6" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/><rect x="1491.8" y="650" width="88.4" height="32" rx="16" fill="#2B2B2B"/><text x="1536" y="672" font-family="Aptos, Inter, system-ui, sans-serif" font-size="17" font-weight="600" fill="#FBF9F6" text-anchor="middle">briefs</text>
-<path d="M 1344 792 L 1154 792" fill="none" stroke="#C2BDB6" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow)"/><rect x="1208.5" y="776" width="79.0" height="32" rx="16" fill="#2B2B2B"/><text x="1248" y="798" font-family="Aptos, Inter, system-ui, sans-serif" font-size="17" font-weight="600" fill="#FBF9F6" text-anchor="middle">prove</text>
-<path d="M 960 720 L 960 614" fill="none" stroke="#00BFFF" stroke-width="2.5" stroke-linejoin="round" marker-end="url(#arrow-blue)"/><rect x="906.4" y="650" width="107.2" height="32" rx="16" fill="#304F59"/><text x="960" y="672" font-family="Aptos, Inter, system-ui, sans-serif" font-size="17" font-weight="600" fill="#FBF9F6" text-anchor="middle">evidence</text>
-<path d="M 384 720 L 384 614" fill="none" stroke="#C2BDB6" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="8 8" marker-end="url(#arrow)"/><rect x="325.7" y="650" width="116.60000000000001" height="32" rx="16" fill="#2B2B2B"/><text x="384" y="672" font-family="Aptos, Inter, system-ui, sans-serif" font-size="17" font-weight="600" fill="#FBF9F6" text-anchor="middle">cites IDs</text>
-<path d="M 864 360 L 864 414 L 480 414 L 480 466" fill="none" stroke="#C2BDB6" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="8 8" marker-end="url(#arrow)"/><rect x="627.8" y="398" width="88.4" height="32" rx="16" fill="#2B2B2B"/><text x="672" y="420" font-family="Aptos, Inter, system-ui, sans-serif" font-size="17" font-weight="600" fill="#FBF9F6" text-anchor="middle">guides</text>
-<path d="M 1056 360 L 1056 414 L 1440 414 L 1440 466" fill="none" stroke="#C2BDB6" stroke-width="2.5" stroke-linejoin="round" stroke-dasharray="8 8" marker-end="url(#arrow)"/><rect x="1203.8" y="398" width="88.4" height="32" rx="16" fill="#2B2B2B"/><text x="1248" y="420" font-family="Aptos, Inter, system-ui, sans-serif" font-size="17" font-weight="600" fill="#FBF9F6" text-anchor="middle">guides</text>
-<rect x="192" y="216" width="384" height="144" rx="18" fill="#474747"/>
-<g transform="translate(220,242)" fill="none" stroke="#FBF9F6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><svg width="32" height="32" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
+<rect x="0" y="0" width="1920" height="10" fill="url(#brand-bar)"/>
+<text x="192.0" y="152.4" font-family="'Grenadine MVB', 'Arial Black', 'Helvetica Neue', Arial, sans-serif" font-size="60" font-weight="900" font-style="italic" fill="#FBF9F6">BACKLOG AND <tspan fill="#00BFFF">SPRINT</tspan></text>
+<path d="M 384.0 360.0 L 384.0 468.0" fill="none" stroke="#C2BDB6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-border)"/>
+<g class="edge-label"><rect x="352.02" y="397.5" width="63.959999999999994" height="33" rx="16.5" fill="#2B2B2B"/><text x="384.0" y="419.95" font-size="17" font-weight="600" fill="#FBF9F6" text-anchor="middle">asks</text></g>
+<path d="M 576.0 288.0 L 768.0 288.0" fill="none" stroke="#C2BDB6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-border)"/>
+<g class="edge-label"><rect x="620.045" y="271.5" width="103.91" height="33" rx="16.5" fill="#2B2B2B"/><text x="672.0" y="293.95" font-size="17" font-weight="600" fill="#FBF9F6" text-anchor="middle">big goals</text></g>
+<path d="M 1056.0 360.0 L 1056.0 406.0 Q 1056.0 414.0 1064.0 414.0 L 1432.0 414.0 Q 1440.0 414.0 1440.0 422.0 L 1440.0 468.0" fill="none" stroke="#C2BDB6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-border)"/>
+<g class="edge-label"><rect x="1184.06" y="397.5" width="127.88" height="33" rx="16.5" fill="#2B2B2B"/><text x="1248.0" y="419.95" font-size="17" font-weight="600" fill="#FBF9F6" text-anchor="middle">starts leads</text></g>
+<path d="M 1632.0 360.0 L 1632.0 468.0" fill="none" stroke="#C2BDB6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6" marker-end="url(#arrow-border)"/>
+<g class="edge-label"><rect x="1592.03" y="397.5" width="79.94" height="33" rx="16.5" fill="#2B2B2B"/><text x="1632.0" y="419.95" font-size="17" font-weight="600" fill="#FBF9F6" text-anchor="middle">guides</text></g>
+<path d="M 576.0 540.0 L 768.0 540.0" fill="none" stroke="#C2BDB6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-border)"/>
+<g class="edge-label"><rect x="632.03" y="523.5" width="79.94" height="33" rx="16.5" fill="#2B2B2B"/><text x="672.0" y="545.95" font-size="17" font-weight="600" fill="#FBF9F6" text-anchor="middle">writes</text></g>
+<path d="M 1152.0 540.0 L 1344.0 540.0" fill="none" stroke="#C2BDB6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-border)"/>
+<g class="edge-label"><rect x="1188.055" y="523.5" width="119.88999999999999" height="33" rx="16.5" fill="#2B2B2B"/><text x="1248.0" y="545.95" font-size="17" font-weight="600" fill="#FBF9F6" text-anchor="middle">ready items</text></g>
+<path d="M 1440.0 612.0 L 1440.0 720.0" fill="none" stroke="#C2BDB6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-border)"/>
+<g class="edge-label"><rect x="1400.03" y="649.5" width="79.94" height="33" rx="16.5" fill="#2B2B2B"/><text x="1440.0" y="671.95" font-size="17" font-weight="600" fill="#FBF9F6" text-anchor="middle">briefs</text></g>
+<path d="M 1632.0 720.0 L 1632.0 612.0" fill="none" stroke="#C2BDB6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6" marker-end="url(#arrow-border)"/>
+<g class="edge-label"><rect x="1576.05" y="649.5" width="111.9" height="33" rx="16.5" fill="#2B2B2B"/><text x="1632.0" y="671.95" font-size="17" font-weight="600" fill="#FBF9F6" text-anchor="middle">hands back</text></g>
+<path d="M 1344.0 792.0 L 1152.0 792.0" fill="none" stroke="#C2BDB6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-border)"/>
+<g class="edge-label"><rect x="1212.025" y="775.5" width="71.94999999999999" height="33" rx="16.5" fill="#2B2B2B"/><text x="1248.0" y="797.95" font-size="17" font-weight="600" fill="#FBF9F6" text-anchor="middle">prove</text></g>
+<path d="M 960.0 720.0 L 960.0 612.0" fill="none" stroke="#00BFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow-accent)"/>
+<g class="edge-label"><rect x="912.04" y="649.5" width="95.91999999999999" height="33" rx="16.5" fill="#304F59"/><text x="960.0" y="671.95" font-size="17" font-weight="600" fill="#FBF9F6" text-anchor="middle">evidence</text></g>
+<path d="M 384.0 720.0 L 384.0 612.0" fill="none" stroke="#C2BDB6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 6" marker-end="url(#arrow-border)"/>
+<g class="edge-label"><rect x="332.045" y="649.5" width="103.91" height="33" rx="16.5" fill="#2B2B2B"/><text x="384.0" y="671.95" font-size="17" font-weight="600" fill="#FBF9F6" text-anchor="middle">cites IDs</text></g>
+<g class="node">
+<rect x="192.0" y="216.0" width="384" height="144" rx="18" ry="18" fill="#474747"/>
+<g transform="translate(220.0,244.0)" fill="none" stroke="#FBF9F6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><svg width="32" height="32" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2" />
   <circle cx="12" cy="7" r="4" /></svg></g>
-<text x="220" y="310" font-family="Aptos, Inter, system-ui, sans-serif" font-size="30" font-weight="700" fill="#FBF9F6">You</text>
-<text x="220" y="340" font-family="Aptos, Inter, system-ui, sans-serif" font-size="20" fill="#C2BDB6">Ideas, decisions, go-live</text>
-<rect x="768" y="216" width="384" height="144" rx="18" fill="#474747"/>
-<g transform="translate(796,242)" fill="none" stroke="#FBF9F6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><svg width="32" height="32" viewBox="0 0 24 24"><path d="M12 5v16" />
+<text x="220.0" y="310.0" font-size="28" font-weight="700" fill="#FBF9F6">You</text>
+<text x="220.0" y="339.0" font-size="19" font-weight="400" fill="#C2BDB6" fill-opacity="0.9">Goals, decisions, go-live</text>
+</g>
+<g class="node">
+<rect x="768.0" y="216.0" width="384" height="144" rx="18" ry="18" fill="#474747"/>
+<g transform="translate(796.0,244.0)" fill="none" stroke="#FBF9F6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><svg width="32" height="32" viewBox="0 0 24 24"><path d="M19.07 4.93A10 10 0 0 0 6.99 3.34" />
+  <path d="M4 6h.01" />
+  <path d="M2.29 9.62a10 10 0 1 0 19.02-1.27" />
+  <path d="M16.24 7.76a6 6 0 1 0-8.01 8.91" />
+  <path d="M12 18h.01" />
+  <path d="M17.99 11.66a6 6 0 0 1-2.22 5.01" />
+  <circle cx="12" cy="12" r="2" />
+  <path d="m13.41 10.59 5.66-5.66" /></svg></g>
+<text x="796.0" y="310.0" font-size="28" font-weight="700" fill="#FBF9F6">/sprint-coordinator</text>
+<text x="796.0" y="339.0" font-size="19" font-weight="400" fill="#C2BDB6" fill-opacity="0.9">One goal, many projects</text>
+</g>
+<g class="node">
+<rect x="1344.0" y="216.0" width="384" height="144" rx="18" ry="18" fill="#474747"/>
+<g transform="translate(1372.0,244.0)" fill="none" stroke="#FBF9F6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><svg width="32" height="32" viewBox="0 0 24 24"><path d="M12 5v16" />
   <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" /></svg></g>
-<text x="796" y="310" font-family="Aptos, Inter, system-ui, sans-serif" font-size="30" font-weight="700" fill="#FBF9F6">PATTERNS.md</text>
-<text x="796" y="340" font-family="Aptos, Inter, system-ui, sans-serif" font-size="20" fill="#C2BDB6">The working agreement</text>
-<rect x="192" y="468" width="384" height="144" rx="18" fill="#474747"/>
-<g transform="translate(220,494)" fill="none" stroke="#FBF9F6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><svg width="32" height="32" viewBox="0 0 24 24"><path d="M13 5h8" />
+<text x="1372.0" y="310.0" font-size="28" font-weight="700" fill="#FBF9F6">PATTERNS.md</text>
+<text x="1372.0" y="339.0" font-size="19" font-weight="400" fill="#C2BDB6" fill-opacity="0.9">The working agreement</text>
+</g>
+<g class="node">
+<rect x="192.0" y="468.0" width="384" height="144" rx="18" ry="18" fill="#474747"/>
+<g transform="translate(220.0,496.0)" fill="none" stroke="#FBF9F6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><svg width="32" height="32" viewBox="0 0 24 24"><path d="M13 5h8" />
   <path d="M13 12h8" />
   <path d="M13 19h8" />
   <path d="m3 17 2 2 4-4" />
   <path d="m3 7 2 2 4-4" /></svg></g>
-<text x="220" y="562" font-family="Aptos, Inter, system-ui, sans-serif" font-size="30" font-weight="700" fill="#FBF9F6">/backlog</text>
-<text x="220" y="592" font-family="Aptos, Inter, system-ui, sans-serif" font-size="20" fill="#C2BDB6">Add, groom, close</text>
-<rect x="768" y="468" width="384" height="144" rx="18" fill="#00BFFF"/>
-<g transform="translate(796,494)" fill="none" stroke="#FBF9F6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><svg width="32" height="32" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+<text x="220.0" y="562.0" font-size="28" font-weight="700" fill="#FBF9F6">/backlog</text>
+<text x="220.0" y="591.0" font-size="19" font-weight="400" fill="#C2BDB6" fill-opacity="0.9">Add, groom, close</text>
+</g>
+<g class="node">
+<rect x="768.0" y="468.0" width="384" height="144" rx="18" ry="18" fill="#00BFFF"/>
+<g transform="translate(796.0,496.0)" fill="none" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><svg width="32" height="32" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
   <path d="M14 2v5a1 1 0 0 0 1 1h5" />
   <path d="M10 9H8" />
   <path d="M16 13H8" />
   <path d="M16 17H8" /></svg></g>
-<text x="796" y="562" font-family="Aptos, Inter, system-ui, sans-serif" font-size="30" font-weight="700" fill="#FBF9F6">BACKLOG.md</text>
-<text x="796" y="592" font-family="Aptos, Inter, system-ui, sans-serif" font-size="20" fill="#FBF9F6">The one list</text>
-<rect x="1344" y="468" width="384" height="144" rx="18" fill="#474747"/>
-<g transform="translate(1372,494)" fill="none" stroke="#FBF9F6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><svg width="32" height="32" viewBox="0 0 24 24"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
+<text x="796.0" y="562.0" font-size="28" font-weight="700" fill="#FFFFFF">BACKLOG.md</text>
+<text x="796.0" y="591.0" font-size="19" font-weight="400" fill="#FFFFFF" fill-opacity="0.9">The one list</text>
+</g>
+<g class="node">
+<rect x="1344.0" y="468.0" width="384" height="144" rx="18" ry="18" fill="#474747"/>
+<g transform="translate(1372.0,496.0)" fill="none" stroke="#FBF9F6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><svg width="32" height="32" viewBox="0 0 24 24"><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5" />
   <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09" />
   <path d="M9 12a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.4 22.4 0 0 1-4 2z" />
   <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 .05 5 .05" /></svg></g>
-<text x="1372" y="562" font-family="Aptos, Inter, system-ui, sans-serif" font-size="30" font-weight="700" fill="#FBF9F6">/sprint</text>
-<text x="1372" y="592" font-family="Aptos, Inter, system-ui, sans-serif" font-size="20" fill="#C2BDB6">Pick, brief, review</text>
-<rect x="192" y="720" width="384" height="144" rx="18" fill="#474747"/>
-<g transform="translate(220,746)" fill="none" stroke="#FBF9F6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><svg width="32" height="32" viewBox="0 0 24 24"><path d="m16 3 4 4-4 4" />
+<text x="1372.0" y="562.0" font-size="28" font-weight="700" fill="#FBF9F6">/sprint-lead</text>
+<text x="1372.0" y="591.0" font-size="19" font-weight="400" fill="#C2BDB6" fill-opacity="0.9">Merges, ships, watches</text>
+</g>
+<g class="node">
+<rect x="192.0" y="720.0" width="384" height="144" rx="18" ry="18" fill="#474747"/>
+<g transform="translate(220.0,748.0)" fill="none" stroke="#FBF9F6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><svg width="32" height="32" viewBox="0 0 24 24"><path d="m16 3 4 4-4 4" />
   <path d="M20 7H4" />
   <path d="m8 21-4-4 4-4" />
   <path d="M4 17h16" /></svg></g>
-<text x="220" y="814" font-family="Aptos, Inter, system-ui, sans-serif" font-size="30" font-weight="700" fill="#FBF9F6">/handover</text>
-<text x="220" y="844" font-family="Aptos, Inter, system-ui, sans-serif" font-size="20" fill="#C2BDB6">The next session</text>
-<rect x="768" y="720" width="384" height="144" rx="18" fill="#474747"/>
-<g transform="translate(796,746)" fill="none" stroke="#FBF9F6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><svg width="32" height="32" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+<text x="220.0" y="814.0" font-size="28" font-weight="700" fill="#FBF9F6">/handover</text>
+<text x="220.0" y="843.0" font-size="19" font-weight="400" fill="#C2BDB6" fill-opacity="0.9">The next session</text>
+</g>
+<g class="node">
+<rect x="768.0" y="720.0" width="384" height="144" rx="18" ry="18" fill="#474747"/>
+<g transform="translate(796.0,748.0)" fill="none" stroke="#FBF9F6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><svg width="32" height="32" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
   <path d="m9 12 2 2 4-4" /></svg></g>
-<text x="796" y="814" font-family="Aptos, Inter, system-ui, sans-serif" font-size="30" font-weight="700" fill="#FBF9F6">Checks</text>
-<text x="796" y="844" font-family="Aptos, Inter, system-ui, sans-serif" font-size="20" fill="#C2BDB6">Tests, real devices</text>
-<rect x="1344" y="720" width="384" height="144" rx="18" fill="#474747"/>
-<g transform="translate(1372,746)" fill="none" stroke="#FBF9F6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><svg width="32" height="32" viewBox="0 0 24 24"><path d="M12 8V4H8" />
+<text x="796.0" y="814.0" font-size="28" font-weight="700" fill="#FBF9F6">Checks</text>
+<text x="796.0" y="843.0" font-size="19" font-weight="400" fill="#C2BDB6" fill-opacity="0.9">Tests, real devices</text>
+</g>
+<g class="node">
+<rect x="1344.0" y="720.0" width="384" height="144" rx="18" ry="18" fill="#474747"/>
+<g transform="translate(1372.0,748.0)" fill="none" stroke="#FBF9F6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><svg width="32" height="32" viewBox="0 0 24 24"><path d="M12 8V4H8" />
   <rect width="16" height="12" x="4" y="8" rx="2" />
   <path d="M2 14h2" />
   <path d="M20 14h2" />
   <path d="M15 13v2" />
   <path d="M9 13v2" /></svg></g>
-<text x="1372" y="814" font-family="Aptos, Inter, system-ui, sans-serif" font-size="30" font-weight="700" fill="#FBF9F6">Workers</text>
-<text x="1372" y="844" font-family="Aptos, Inter, system-ui, sans-serif" font-size="20" fill="#C2BDB6">One item, one worktree</text>
-<text x="192" y="972" font-family="Aptos, Inter, system-ui, sans-serif" font-size="20" fill="#C2BDB6">github.com/CoachSteff/backlog-sprint-skills</text>
-<svg x="1610.3" y="916" width="117.7" height="56" viewBox="209 108 1600 761">
+<text x="1372.0" y="814.0" font-size="28" font-weight="700" fill="#FBF9F6">Sprints and workers</text>
+<text x="1372.0" y="843.0" font-size="19" font-weight="400" fill="#C2BDB6" fill-opacity="0.9">One lane, one item each</text>
+</g>
+<text x="192.0" y="972.0" font-size="19" fill="#C2BDB6">github.com/CoachSteff/backlog-sprint-skills</text>
+<svg x="1610.3" y="916.0" width="117.7" height="56" viewBox="209 108 1600 761">
   
   <defs>
     <style>

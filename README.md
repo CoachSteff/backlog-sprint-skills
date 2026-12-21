@@ -46,7 +46,7 @@ against reality: a test that passes, a page you can see, a number that matches.
 
 ## How it fits together
 
-<img src="assets/how-it-works.png" alt="You ask the /backlog skill, which writes BACKLOG.md, the one list. The /sprint skill takes its ready items and briefs workers, one item per worktree. The workers' checks prove the work and go back to BACKLOG.md as evidence. PATTERNS.md guides both skills, and /handover cites backlog IDs for the next session." width="100%">
+<img src="assets/how-it-works.png" alt="You ask the /backlog skill, which writes BACKLOG.md, the one list, or hand a big goal to /sprint-coordinator, which starts sprint leads. /sprint-lead takes ready items from BACKLOG.md, guided by PATTERNS.md, and briefs sprint sessions and workers, one item each; they hand back to the lead, which merges, ships and watches. The workers' checks prove the work and go back to BACKLOG.md as evidence, and /handover cites backlog IDs for the next session." width="100%">
 
 You bring the ideas and take the decisions. The `/backlog` skill turns them into items in
 `BACKLOG.md`, the one list. `/sprint` takes the items that are ready and briefs one worker per
