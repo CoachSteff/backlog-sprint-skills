@@ -1,7 +1,7 @@
 ---
 title: Backlog — backlog-sprint-skills
 project: backlog-sprint-skills
-next_id: 16
+next_id: 17
 last_groomed: 2026-12-06
 ---
 
@@ -41,6 +41,12 @@ last_groomed: 2026-12-06
 ## Open
 ## Blocked
 ## Done
+### B-016 Keep the kickoff the only place for a bracketed skill mention  `P2`
+- Added: 2026-12-21 · source: maintainer review of v1.3.0
+- Done when: sprint-lead section 1 says the kickoff's first-line mention is the only bracketed skill mention and is never repeated in a brief, hand-back or message; sprint-coordinator says the same where it sends the kickoff; a grep finds no other bracketed skill mention in the repo.
+- Done: 2026-12-21 · evidence: both paragraphs added; `grep -rn '\[skill:'` finds only the kickoff line in sprint-lead/SKILL.md
+- Released: v1.3.1
+
 ### B-015 Teach layered orchestration: coordinator, lead, sprint sessions, workers  `P1`
 - Added: 2026-12-21 · source: maintainer, after a long multi-lane run on a real app worked well (one coordinator, one lead, five parallel sprint sessions, one worker per item)
 - Done when:

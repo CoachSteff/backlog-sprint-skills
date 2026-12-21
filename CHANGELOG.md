@@ -6,6 +6,12 @@ Each line ends with its backlog item.
 
 ## [Unreleased]
 
+## [1.3.1] - 2026-12-21
+
+### Fixed
+
+- `sprint-lead` and `sprint-coordinator`: the kickoff's first-line skill mention is the only bracketed one; a lead never repeats it in a brief, hand-back or message, because a sprint session or worker that receives it would start acting as a second lead (B-016).
+
 ## [1.3.0] - 2026-12-21
 
 ### Added
