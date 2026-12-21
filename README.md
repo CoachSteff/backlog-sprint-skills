@@ -23,7 +23,7 @@ Four skills, one contract:
 |---|---|---|
 | **Backlog** | `/backlog` | Keeps `BACKLOG.md` in your project: captures items with hard "done when" criteria, grooms them, and closes them only with evidence. |
 | **Sprint** | `/sprint` | Takes three to six items from the backlog, sharpens their criteria, hands each to a worker, checks the result against the criteria and closes the item. |
-| **Sprint Lead** | `/sprint-lead` | The orchestrator for one project: a short kickoff, verified project facts, the cheapest model that can do each item (one step up after a failed review), what every worker brief must carry, locks for shared resources, and release only on an explicit grant. For bigger work it runs several sprints at once as lanes, and stays the only one who writes the backlog, merges and ships. |
+| **Sprint Lead** | `/sprint-lead` | The lead of one sprint: a short kickoff, verified project facts, the cheapest model that can do each item (one step up after a failed review), what every worker brief must carry, locks for shared resources, and release only on an explicit grant. For bigger work it runs several sprints at once as lanes, and stays the only one who writes the backlog, merges and ships. |
 | **Sprint Orchestrator** | `/sprint-orchestrator` | The layer above several leads, for a goal that spans projects or must run while you are away: turns your goal into decisions, starts one lead per project, watches the live system, and gives one final report. It never builds or ships. |
 
 They are the natural next step after [Handover & Resume](https://github.com/CoachSteff/handover-skills),
@@ -60,7 +60,7 @@ When the work grows, the same loop gets layers on top. You add only the layers t
 ```mermaid
 graph TD
     O[You] --> C[Sprint orchestrator<br/>one per goal]
-    C --> L[Sprint lead<br/>one per project]
+    C --> L[Sprint lead<br/>one per sprint]
     O -. small work .-> L
     L --> S1[Sprint session A<br/>one per lane]
     L --> S2[Sprint session B]
@@ -139,7 +139,7 @@ modes from the tools it finds:
 
 Lanes and the sprint orchestrator need full or CLI mode, because a subagent cannot reliably start
 subagents of its own.
-The layers, from the top: sprint orchestrator (one per goal), sprint lead (one per project), sprint
+The layers, from the top: sprint orchestrator (one per goal), sprint lead (one per sprint, one live per project), sprint
 session (one per lane), worker (one per item). Use only the layers the work needs; most sprints
 are a lead and its workers. [PATTERNS.md](PATTERNS.md), section E, explains why each layer exists.
 

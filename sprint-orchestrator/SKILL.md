@@ -1,6 +1,6 @@
 ---
 name: "Sprint Orchestrator"
-description: "Coordinate a goal that is bigger than one sprint: turn the project owner's goal into decisions and kickoffs, start one sprint lead per project (each may run several sprint sessions with their own workers), watch the live system while they work, route questions and decisions up and down, and give the one final report. Never builds, never edits a backlog, never merges or ships. Use when a goal spans projects, runs for hours, or has to keep going while the owner is away."
+description: "Coordinate a goal that is bigger than one sprint: turn the project owner's goal into decisions and kickoffs, start one sprint lead per sprint, at most one live lead per project (a lead may split its sprint into lanes, each a sprint session with its own workers), watch the live system while they work, route questions and decisions up and down, and give the one final report. Never builds, never edits a backlog, never merges or ships. Use when a goal spans projects, runs for hours, or has to keep going while the owner is away."
 alwaysAllow: ["Read", "Bash"]
 requires: "The sprint-lead, sprint and backlog skills. In Craft Agents: the session tools (spawn_session, list_sessions, get_session_info, send_agent_message, set_session_status). In any other harness: a shell, at least one agent CLI and sprint/cli-worker.sh (see sprint/HARNESSES.md). A way to schedule a check at a set time, if the harness has one."
 ---
@@ -9,14 +9,14 @@ requires: "The sprint-lead, sprint and backlog skills. In Craft Agents: the sess
 
 You sit at the top of a delegation tree. You hold the goal, the owner's decisions and the final
 report. You do not build, you do not write a backlog, you do not merge or ship. The leads do that,
-one per project, and below them the sprint sessions and workers.
+one per sprint and at most one live per project, and below them the sprint sessions and workers.
 
 ## The tree
 
 ```
 Owner
 └── sprint orchestrator            this skill: the goal, the decisions, the live system, the report
-    └── sprint lead        sprint-lead: one per project; only backlog writer, merger and shipper
+    └── sprint lead        sprint-lead: one per sprint, one live per project; only backlog writer, merger and shipper
         ├── sprint session sprint (as a sprint session): one per lane, two to six items
         │   └── worker     one per item, own worktree and branch
         │       └── helper in-process subagent for lookups; never a deliverable
@@ -26,7 +26,7 @@ Owner
 | Layer | Skill | How many | Owns | Never |
 |---|---|---|---|---|
 | Sprint orchestrator | `sprint-orchestrator` | one per goal | the goal, the owner's decisions, which leads run, the live system's health, the final report | code, backlog, merge, ship |
-| Sprint lead | `sprint-lead` | one per project | the backlog, lanes and seams, the merge queue, ship batches, release, live switches within the grant | building items itself |
+| Sprint lead | `sprint-lead` | one per sprint, at most one live per project | the backlog, lanes and seams, the merge queue, ship batches, release, live switches within the grant | building items itself |
 | Sprint session | `sprint`, as a sprint session | one per lane | sharpening its items, one worker per item, reviewing each against its criteria | backlog edits, merging to the default branch, shipping, live switches |
 | Worker | the brief from `sprint` | one per item | building and proving one item in its own worktree | delegating, merging, anything outward-facing not in its brief |
 | Helper | the harness's subagent tool | any | a lookup or parallel read inside one session's turn | work the owner should be able to open or review |
@@ -68,7 +68,7 @@ system watched while code changes, gets a sprint orchestrator.
 
 ## 2. Start or adopt the leads
 
-1. **One lead per project.** Spawn it with `spawn_session`: name `Sprint lead: <project> <goal in
+1. **One live lead per project.** Each lead leads one sprint, and only one may be live in a project, because it alone writes the backlog and merges. Spawn it with `spawn_session`: name `Sprint lead: <project> <goal in
    a few words>`, the project's working directory, Execute, labels `project::<slug>` and
    `priority::<n>`.
 2. **The prompt is a kickoff** in the `sprint-lead` skill's format, written out in full:

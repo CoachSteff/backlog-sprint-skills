@@ -23,8 +23,8 @@ says where.
 |---|---|---|
 | Product owner | the person who owns the project | what matters, what goes out, every decision only a person can take |
 | Sprint orchestrator | one agent session per goal, only when the goal is big | the goal, the owner's decisions, which leads run, the live system's health, the final report |
-| Lead | one agent session per project | picking items, writing briefs, the backlog, merging, shipping, closing items |
-| Sprint session | one agent session per lane, only when a lead runs several sprints | sharpening its lane's items, briefing and reviewing their workers |
+| Lead | one agent session per sprint, one live per project | picking items, writing briefs, the backlog, merging, shipping, closing items |
+| Sprint session | one agent session per lane, only when a lead splits its sprint into lanes | sharpening its lane's items, briefing and reviewing their workers |
 | Worker | one agent session per item | building one item in isolation, then reporting back |
 | Helper | a subagent inside any session | a quick lookup or parallel read; never a deliverable |
 | Backlog | `BACKLOG.md` | the only list of what is not done yet |
@@ -186,7 +186,7 @@ reliable information.
 
 ### E1. Add a layer only when the work outgrows one
 One lead with workers handles up to six items on one theme. More items, or several themes that
-can move independently, get **lanes**: the lead runs one sprint session per lane, and each sprint
+can move independently, get **lanes**: the lead splits its one sprint and runs a sprint session per lane, and each sprint
 session runs its own workers. A goal that spans projects, runs for hours, or must keep going while
 the owner is away gets a **sprint orchestrator** above the leads. In one real run, a sprint orchestrator, one lead
 and five lanes shipped two dozen merged changes in a morning, while the owner was away for the day.

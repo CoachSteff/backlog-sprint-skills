@@ -119,7 +119,7 @@
   <path d="M20 14h2" />
   <path d="M15 13v2" />
   <path d="M9 13v2" /></svg></g>
-<text x="1372.0" y="814.0" font-size="28" font-weight="700" fill="#FBF9F6">Sprints and workers</text>
+<text x="1372.0" y="814.0" font-size="28" font-weight="700" fill="#FBF9F6">Lanes and workers</text>
 <text x="1372.0" y="843.0" font-size="19" font-weight="400" fill="#C2BDB6" fill-opacity="0.9">One lane, one item each</text>
 </g>
 <text x="192.0" y="972.0" font-size="19" fill="#C2BDB6">github.com/CoachSteff/backlog-sprint-skills</text>

@@ -27,13 +27,13 @@ Nothing is delegated that is not a backlog item. New work goes into the backlog 
 **Fixed scope, not fixed time.** A sprint is three to six items. Work discovered during the
 sprint goes into the backlog, not into this sprint.
 
-**Bigger work gets layers.** The `sprint-lead` skill wraps these steps for one project, and can
-run several sprints at once, each as a **sprint session** running this skill under the lead (next
+**Bigger work gets layers.** The `sprint-lead` skill wraps these steps as the lead of one sprint,
+and can split a big sprint into lanes, each run by a **sprint session** running this skill under the lead (next
 section). Above several leads sits the `sprint-orchestrator` skill.
 
 ## As a sprint session
 
-When your brief says you are sprint session `<letter>` for a lead, you run steps 0 to 5 for your
+When your brief says you run lane `<letter>` of a lead's sprint, you run steps 0 to 5 for your
 lane's items with these differences. The lead keeps the jobs that need one owner per project.
 This needs full or CLI mode: a subagent cannot reliably start subagents of its own.
 

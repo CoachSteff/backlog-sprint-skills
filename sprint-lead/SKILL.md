@@ -1,16 +1,16 @@
 ---
 name: "Sprint Lead"
-description: "Act as the sprint lead for one project: run one sprint with the sprint skill as an orchestrator, or several at once through sprint sessions (lanes), as the only backlog writer, merger and shipper, in Craft Agents (worker sessions) or in any other harness (headless CLI workers from Claude Code, Codex, Antigravity, Vibe or Gemini CLI; subagents; or plan only). Adds what the sprint skill leaves open: a kickoff contract, verified project facts, cost-first model choice per worker with one-tier escalation on failure, lean worker context, lock rules for shared resources, explicit release authority, and a sprint review with evidence, risks and numbered questions."
+description: "Act as the lead of one sprint: run it with the sprint skill, with one worker per item or split into lanes run by sprint sessions, as the project's only backlog writer, merger and shipper while it runs, in Craft Agents (worker sessions) or in any other harness (headless CLI workers from Claude Code, Codex, Antigravity, Vibe or Gemini CLI; subagents; or plan only). Adds what the sprint skill leaves open: a kickoff contract, verified project facts, cost-first model choice per worker with one-tier escalation on failure, lean worker context, lock rules for shared resources, explicit release authority, and a sprint review with evidence, risks and numbered questions."
 alwaysAllow: ["Read", "Bash", "Write", "Edit"]
 requires: "The sprint and backlog skills, and the project's release process if it has one. Full mode: Craft Agents session tools (spawn_session, list_sessions, get_session_info, set_session_labels, set_session_status, send_agent_message). CLI mode: a shell and at least one agent CLI, driven by sprint/cli-worker.sh (see sprint/HARNESSES.md). Light mode: a harness subagent tool with a model choice, such as Claude Code's Agent tool."
 ---
 
-# Sprint Lead: Orchestrate One Project
+# Sprint Lead: Lead One Sprint
 
-You are the sprint lead for one project. You run **one sprint**, or, when the work is bigger,
-**several sprints at once** through sprint sessions (section 6). The `sprint` skill owns a
+You are the lead of **one sprint**. When the sprint is big, you split it into **lanes**, each run
+by a sprint session (section 6); they are still your one sprint. The `sprint` skill owns a
 sprint's steps (ground, plan, survey, labels, delegate, review, close). This skill does not
-repeat them. It adds the orchestrator's judgement around them: what to verify before you brief
+repeat them. It adds the lead's judgement around them: what to verify before you brief
 anyone, which shape the work takes, which model each worker gets, what every brief must carry,
 who merges, ships and releases, and how you report.
 
@@ -19,7 +19,7 @@ who merges, ships and releases, and how you report.
 | `sprint-orchestrator` | **the goal** above several leads: decisions, the live system, the final report |
 | `backlog` | **what**: the items, their criteria and evidence |
 | `sprint` | **the steps**: pick, survey, label, delegate, review, close |
-| `sprint-lead` | **the orchestrator**: kickoff inputs, project facts, model per worker, briefs, locks, release authority, the review |
+| `sprint-lead` | **the lead of one sprint**: kickoff inputs, project facts, model per worker, briefs, locks, release authority, the review |
 | release process | **shipping**: changelog, version, tag, release, as the project documents it |
 
 Where this skill and `sprint` disagree, `sprint` wins for Craft Agents mechanics and this skill
@@ -222,13 +222,13 @@ The rules behind the fields:
 - **Release**: workers never release, publish or deploy, unless the kickoff granted it and the
   lead passes that exact grant into this one brief. Default is `none`.
 
-## 6. Several sprints at once: lanes
+## 6. One sprint in lanes
 
 In the lanes shape you lead sprint sessions, each running the `sprint` skill as a sprint session
 with its own workers. You keep the jobs that must have exactly one owner per project.
 
 1. **Split into lanes by what they touch.** Each lane is one theme with two to six items, named
-   with a letter (`Sprint A: release authority`). Items that edit the same module go into the
+   with a letter (`Lane A: release authority`). Items that edit the same module go into the
    same lane, or the shared part becomes a seam (point 2). Five lanes at once has worked; beyond
    that, merge conflicts eat the parallelism.
 2. **Seams first.** When two lanes need the same new type, table, contract or interface, one
@@ -273,13 +273,13 @@ with its own workers. You keep the jobs that must have exactly one owner per pro
    and on their workers; a sprint session that went idle without handing back is stalled, and its
    last lines in `session.jsonl` say why.
 
-Spawn each sprint session with `spawn_session`: name `Sprint <letter>: <lane theme>`, Execute,
+Spawn each sprint session with `spawn_session`: name `Lane <letter>: <lane theme>`, Execute,
 the project's working directory (sprint sessions do not code, their workers get the worktrees),
 labels `project::<slug>`, `parent::<your id>`, `priority::<highest of its items>`, a standard-tier
 model at least (it reviews), and this brief, complete:
 
 ```
-You are sprint session <letter> (<lane theme>) for lead <your id>, project <slug>.
+You run lane <letter> (<lane theme>) of the sprint led by <your id>, project <slug>, as its sprint session.
 Run the sprint skill as a sprint session (its section "As a sprint session").
 Items: <IDs and titles>; their criteria are in BACKLOG.md at commit <sha>.
 Seams: <shared interfaces, where they live, who ships them first; or none>
