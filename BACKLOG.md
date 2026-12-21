@@ -1,7 +1,7 @@
 ---
 title: Backlog — backlog-sprint-skills
 project: backlog-sprint-skills
-next_id: 22
+next_id: 24
 last_groomed: 2026-12-06
 ---
 
@@ -41,6 +41,18 @@ last_groomed: 2026-12-06
 ## Open
 ## Blocked
 ## Done
+### B-023 Call the sprint lead the lead of one sprint  `P2`
+- Added: 2026-12-21 · source: Steff, after v1.5.0 ("it's the lead for one sprint, not one project")
+- Done when: no skill, README, MANUAL.md, HANDLEIDING.md or PATTERNS.md calls the lead an orchestrator or says it runs several sprints; lanes are parts of the lead's one sprint, named `Lane <letter>`; the rule that only one lead may be live in a project stays, worded as such; the diagram's worker card reads "Lanes and workers".
+- Done: 2026-12-21 · evidence: grep for "orchestrator for one", "lead per project", "several sprints", "sprints at once" and "Orchestrate One" in the live files finds nothing; PNG re-rendered with rsvg-convert at 3840x2160 and checked by eye
+- Released: v2.0.0
+
+### B-022 Rename sprint-coordinator to sprint-orchestrator  `P2`
+- Added: 2026-12-21 · source: Steff, after v1.5.0
+- Done when: the skill lives at `sprint-orchestrator/` with name "Sprint Orchestrator"; README, MANUAL.md, HANDLEIDING.md, PATTERNS.md, the other skills and the scripts use the new name and call the top layer "sprint orchestrator"; the kickoff field is `Orchestrator:` and older kickoffs with `Coordinator:` still work; the diagram SVG and its 3840x2160 PNG show `/sprint-orchestrator`; `vibe-pointers.sh` swaps the old pointer for the new; the changelog tells existing users how to upgrade.
+- Done: 2026-12-21 · evidence: a grep for "coordinat" in the live files finds only the legacy kickoff field and one verb; PNG re-rendered with rsvg-convert, which reproduces the old PNG byte for byte from the old SVG, so only the label changed; label checked by eye
+- Released: v2.0.0
+
 ### B-021 Run the sprint skills in every agent tool, not only Craft Agents and Claude Code  `P1`
 - Added: 2026-12-21 · source: Steff, after v1.4.3 (Claude Code, Codex, Antigravity, Vibe and the rest)
 - Done when: `sprint/HARNESSES.md` maps every Craft Agents session tool the skills use to its equivalent in Claude Code, Codex, Antigravity, Mistral Vibe and Gemini CLI; `sprint/cli-worker.sh` starts a worker as a headless CLI process in its own worktree and waits for it; `sprint/vibe-pointers.sh` makes Vibe load the skills and its pointers pass Vibe's own validator; sprint, sprint-lead and sprint-coordinator describe CLI mode; README, MANUAL.md and HANDLEIDING.md name the tools and how to start a skill in each; no person's local path, machine or private project appears in the new files.

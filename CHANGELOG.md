@@ -6,9 +6,17 @@ Each line ends with its backlog item.
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-21
+
 ### Changed
 
+- **Breaking:** `sprint-coordinator` is now `sprint-orchestrator`, started with `/sprint-orchestrator`, and the layer above the sprint leads is called the sprint orchestrator everywhere: skills, README, manuals, patterns and the diagram. A lead's kickoff field is `Orchestrator:`; kickoffs that still say `Coordinator:` keep working (B-022).
+- The sprint lead is the lead of one sprint, not an orchestrator of a project. A big sprint is split into lanes, named `Lane A`, `Lane B`, each run by a sprint session, and it stays one sprint; only one lead may be live in a project at a time. The diagram's worker card now reads "Lanes and workers" (B-023).
 - `sprint/HARNESSES.md`: Claude Code and Mistral Vibe workers are now tested too, with the sign-in each CLI needs (B-021).
+
+### Upgrading
+
+Delete the `sprint-coordinator/` folder from your skills directory and copy in `sprint-orchestrator/`. On Mistral Vibe, run `sprint/vibe-pointers.sh` again; it replaces the old pointer.
 
 ## [1.5.0] - 2026-12-21
 
@@ -100,7 +108,8 @@ Each line ends with its backlog item.
 - The `/sprint` skill: takes three to six ready items, briefs a worker for each, checks the result against the criteria and closes the item.
 - `PATTERNS.md`, `MANUAL.md` and its Dutch version `HANDLEIDING.md`, a diagram of how the pieces connect, and the CC BY-SA 4.0 licence.
 
-[Unreleased]: https://github.com/CoachSteff/backlog-sprint-skills/compare/v1.5.0...HEAD
+[Unreleased]: https://github.com/CoachSteff/backlog-sprint-skills/compare/v2.0.0...HEAD
+[2.0.0]: https://github.com/CoachSteff/backlog-sprint-skills/compare/v1.5.0...v2.0.0
 [1.5.0]: https://github.com/CoachSteff/backlog-sprint-skills/compare/v1.4.3...v1.5.0
 [1.2.1]: https://github.com/CoachSteff/backlog-sprint-skills/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/CoachSteff/backlog-sprint-skills/compare/v1.1.1...v1.2.0
