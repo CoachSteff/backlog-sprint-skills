@@ -27,12 +27,14 @@ Four skills, one contract:
 | **Sprint Coordinator** | `/sprint-coordinator` | The layer above several leads, for a goal that spans projects or must run while you are away: turns your goal into decisions, starts one lead per project, watches the live system, and gives one final report. It never builds or ships. |
 
 They are the natural next step after [Handover & Resume](https://github.com/CoachSteff/handover-skills),
-which carry a session across a boundary. Together the three answer three different questions:
+which carry a session across a boundary. Together they answer five different questions:
 
 | Question | Skill |
 |---|---|
 | What still has to be done? | `/backlog` |
 | Who does it, and is it really done? | `/sprint` |
+| Who runs the sprint when I hand it off, or when the work is too big for one sprint? | `/sprint-lead` |
+| Who keeps a big goal moving across projects while I am away? | `/sprint-coordinator` |
 | How does the next session pick up where this one stopped? | `/handover` and `/resume` |
 
 ## Why bother
@@ -50,8 +52,28 @@ You bring the ideas and take the decisions. The `/backlog` skill turns them into
 `BACKLOG.md`, the one list. `/sprint` takes the items that are ready and briefs one worker per
 item, each in its own worktree. Workers prove their work with checks anyone can rerun, and an
 item only closes in `BACKLOG.md` with that evidence. New work found along the way goes back into
-the backlog. [PATTERNS.md](PATTERNS.md) is the working agreement behind both skills, and
+the backlog. [PATTERNS.md](PATTERNS.md) is the working agreement behind all four skills, and
 `/handover` hands the next session the backlog IDs instead of a copy of the list.
+
+When the work grows, the same loop gets layers on top. You add only the layers the work needs:
+
+```mermaid
+graph TD
+    O[You] --> C[Sprint coordinator<br/>one per goal]
+    C --> L[Sprint lead<br/>one per project]
+    O -. small work .-> L
+    L --> S1[Sprint session A<br/>one per lane]
+    L --> S2[Sprint session B]
+    S1 --> W1[Worker<br/>one per item]
+    S1 --> W2[Worker]
+    S2 --> W3[Worker]
+    L --> H[Hotfix worker]
+```
+
+The sprint lead is the only one who writes the backlog, merges and ships, so parallel lanes never
+fight over the same file or release. Every layer reports to the one above it. Each parent also
+arms one **watchdog**, a scheduled check that wakes it when a child hands back, blocks, goes quiet
+or hits an error, so a worker that crashes silently is still noticed.
 
 ## The patterns behind it
 
