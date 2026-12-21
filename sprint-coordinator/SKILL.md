@@ -95,8 +95,10 @@ system watched while code changes, gets a coordinator.
 3. **Machine-level incidents** outside every repo (runaway processes, a full disk) you may handle
    with a reversible, logged action, then report it and propose the lasting fix as a backlog item
    to the right lead.
-4. **On every return, check the tree live.** `get_session_info` on each lead. A lead that is idle
-   but not `needs-review` or `blocked` has stopped: read the tail of its `session.jsonl`
+4. **On every return, check the tree live.** `get_session_info` on each lead. A lead whose
+   `session.jsonl` ends in a final assistant line (`isIntermediate: false`; `isActive` stays
+   `true` after a turn ends, so it cannot tell you) while it is not `needs-review` or `blocked`
+   has stopped: read the tail of its `session.jsonl`
    (`~/.craft-agent/workspaces/<workspace>/sessions/<id>/session.jsonl`). An entry with
    `"type":"error"` right after a message from below is usually a square-bracket skill mention
    in that message (see the `sprint` skill, "Messages between sessions"); tell the lead in plain words

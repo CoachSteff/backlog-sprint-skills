@@ -211,13 +211,14 @@ Its prompt, filled in:
 ```
 Watch the child sessions of session <your id> in workspace <this workspace>:
 <child id> (<item ID or lane>), <child id> (<...>), ...
-For each, call get_session_info (status, isActive) and read the time of the last line of
+For each, call get_session_info (status) and read the last line of
 ~/.craft-agent/workspaces/<this workspace>/sessions/<child id>/session.jsonl.
 The work counts as done, so report it, as soon as any child needs its parent: its status is
-needs-review or blocked; or it is idle (isActive false) without having set either; or it is
-active but its session.jsonl has not changed for 30 minutes; or that file ends in an entry
-with "type":"error". Report each such child: id, which case, and its last assistant line.
-A child that is active and wrote in the last 30 minutes is fine: that is not done yet.
+needs-review or blocked; or it ended its turn without setting either, which shows as a last
+line of type assistant with isIntermediate false (isActive stays true for an idle session,
+so do not use it); or it is still working but its session.jsonl has not changed for 30
+minutes; or that file ends in an entry with "type":"error". Report each such child: id, which case, and its last assistant line.
+A child that is still working and wrote in the last 30 minutes is fine: that is not done yet.
 Name skills in plain words in your report, never as a mention in square brackets.
 Report to session <your id> with send_agent_message. If nothing needs reporting, schedule
 this same check again in 30 minutes and stop without messaging anyone.
@@ -243,10 +244,11 @@ its `session.jsonl` first.
 **Full mode:** do not poll. Workers ring the bell by setting `needs-review` or `blocked`; the
 user or an automation brings you back. Then read the `Doing` items of this sprint from
 `BACKLOG.md`, and `get_session_info` each worker. Status comes from the tool at that moment,
-never from memory. A worker that is idle (`isActive: false`) but still `todo` or `in-progress`
-finished without ringing: its hand-back is its last message (the last `assistant` line of
-`~/.craft-agent/workspaces/<workspace>/sessions/<worker id>/session.jsonl`), and its work is on
-its branch. Set it to `needs-review` yourself and review it like any other.
+never from memory. A worker still `todo` or `in-progress` whose
+`~/.craft-agent/workspaces/<workspace>/sessions/<worker id>/session.jsonl` ends in a final
+`assistant` line (`isIntermediate: false`) finished without ringing. Do not go by `isActive`:
+it stays `true` for a session that has finished its turn. That last line is its hand-back,
+and its work is on its branch. Set it to `needs-review` yourself and review it like any other.
 **Light mode:** review each subagent's report as it returns.
 
 1. **Handed back:** re-run every criterion yourself where it is checkable.
