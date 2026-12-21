@@ -260,7 +260,10 @@ with its own workers. You keep the jobs that must have exactly one owner per pro
    worktrees in bulk (a script that removes every merged one): a fresh worker branch without commits reads as merged and would be
    removed under a live worker. After each merge, `git worktree remove` that item's worktree
    (never `--force`) and `git branch -d` its branch.
-9. **Come back on messages, check on return.** Each "ready to merge", finding or lane hand-back
+9. **Arm your own watchdog** over your sprint sessions and hotfix workers, per the `sprint`
+   skill's "Arm the watchdog"; each sprint session arms one over its own workers. Never one per
+   worker from you.
+10. **Come back on messages, check on return.** Each "ready to merge", finding or lane hand-back
    brings you back. On every return run the `sprint` skill's idle check on the sprint sessions
    and on their workers; a sprint session that went idle without handing back is stalled, and its
    last lines in `session.jsonl` say why.

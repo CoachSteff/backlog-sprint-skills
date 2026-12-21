@@ -211,7 +211,10 @@ into each item. Merges that arrive while a ship runs go into the next batch.
 Workers hand back to their sprint session, sprint sessions to the lead, leads to the coordinator,
 the coordinator to the owner. Questions travel up the same way, and only what nobody below can
 answer reaches the owner, in one numbered batch. Nobody polls: a status change or a message wakes
-the parent, and every return starts with a live check of the children.
+the parent, and every return starts with a live check of the children. Because a child that
+stalls or crashes never rings, each parent also arms one scheduled watchdog over all its children:
+a one-off check that messages the parent as soon as a child needs it, and otherwise reschedules
+itself quietly. One per parent, never one per child.
 
 ### E6. The coordinator watches the real thing
 While the leads change code, the coordinator checks that the system they change still works in

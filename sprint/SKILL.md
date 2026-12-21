@@ -196,6 +196,37 @@ Then record the link in the backlog: move the item to `Doing` and add one line,
 the backlog. That line lets you, or a session after compaction, rebuild the sprint from the file
 instead of from memory.
 
+### Arm the watchdog (full mode)
+
+The hand-back only wakes you if the worker manages to hand back. A worker that stalls, crashes or
+stops on an error never rings. So right after you spawn, arm **one** watchdog for yourself: a
+one-off scheduled agent run, with whatever scheduler your setup has, that checks all your children
+and messages you as soon as one needs you. If nothing needs you yet, it schedules itself again
+(every 30 minutes is a good default) and stays silent; after a set number of tries (say eight) it
+reports the run stuck. One per parent, never one per child: every watchdog run is an agent
+session, and a tree full of them loads the machine.
+
+Its prompt, filled in:
+
+```
+Watch the child sessions of session <your id> in workspace <this workspace>:
+<child id> (<item ID or lane>), <child id> (<...>), ...
+For each, call get_session_info (status, isActive) and read the time of the last line of
+~/.craft-agent/workspaces/<this workspace>/sessions/<child id>/session.jsonl.
+The work counts as done, so report it, as soon as any child needs its parent: its status is
+needs-review or blocked; or it is idle (isActive false) without having set either; or it is
+active but its session.jsonl has not changed for 30 minutes; or that file ends in an entry
+with "type":"error". Report each such child: id, which case, and its last assistant line.
+A child that is active and wrote in the last 30 minutes is fine: that is not done yet.
+Name skills in plain words in your report, never as a mention in square brackets.
+Report to session <your id> with send_agent_message. If nothing needs reporting, schedule
+this same check again in 30 minutes and stop without messaging anyone.
+```
+
+Keep one armed: it stops after it reports, so handle what it found and arm a fresh one with the
+children still running; cancel it when every child is back. Without any scheduler, say so in
+your plan and rely on the idle check on every return (step 5).
+
 ### Messages between sessions
 
 A brief, a hand-back and every `send_agent_message` arrive in the other session as a user

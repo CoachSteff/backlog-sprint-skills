@@ -81,7 +81,9 @@ system watched while code changes, gets a coordinator.
 
 ## 3. Watch, do not steer
 
-1. **Do not poll.** Leads ring you by setting `needs-review` or `blocked`, or by message. For
+1. **Do not poll.** Leads ring you by setting `needs-review` or `blocked`, or by message, and
+   one watchdog over your leads (the `sprint` skill's "Arm the watchdog") wakes you when a lead
+   goes quiet. For
    checks at a known time (a 17:30 digest, a nightly job, a morning plan), schedule a wake-up if
    your harness can, instead of waiting in a loop.
 2. **Your own lane is the live system.** While the leads change code, you check that the thing
