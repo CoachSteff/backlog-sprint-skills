@@ -22,12 +22,16 @@ says where.
 | Role | Who | Owns |
 |---|---|---|
 | Product owner | the person who owns the project | what matters, what goes out, every decision only a person can take |
-| Lead | one agent session | picking items, writing briefs, reviewing, merging, closing items |
+| Coordinator | one agent session per goal, only when the goal is big | the goal, the owner's decisions, which leads run, the live system's health, the final report |
+| Lead | one agent session per project | picking items, writing briefs, the backlog, merging, shipping, closing items |
+| Sprint session | one agent session per lane, only when a lead runs several sprints | sharpening its lane's items, briefing and reviewing their workers |
 | Worker | one agent session per item | building one item in isolation, then reporting back |
+| Helper | a subagent inside any session | a quick lookup or parallel read; never a deliverable |
 | Backlog | `BACKLOG.md` | the only list of what is not done yet |
 
 A lead plans and checks; it builds only what is too small for a worker. A worker never hands its
-item on to another agent.
+item on to another agent. Most work needs only the owner, a lead and workers; section E says
+when the other layers earn their place.
 
 ---
 
@@ -178,7 +182,50 @@ reliable information.
 
 ---
 
-## E. Measuring it
+## E. Scaling up
+
+### E1. Add a layer only when the work outgrows one
+One lead with workers handles up to six items on one theme. More items, or several themes that
+can move independently, get **lanes**: the lead runs one sprint session per lane, and each sprint
+session runs its own workers. A goal that spans projects, runs for hours, or must keep going while
+the owner is away gets a **coordinator** above the leads. In one real run, a coordinator, one lead
+and five lanes shipped two dozen merged changes in a morning, while the owner was away for the day.
+
+### E2. One owner for every shared thing
+Parallel lanes are safe because the things that cannot be shared each have exactly one owner.
+The lead is the only one who writes the backlog, the only one who merges to the main branch, the
+only one who ships, and the only one who flips a live switch. Sprint sessions send it sharpened
+criteria, findings and "ready to merge" notes with evidence; they never do those things themselves.
+
+### E3. Seams first
+When two lanes need the same new type, table, contract or interface, one small change lands that
+seam first, and both lanes build on it. Agreements between lanes are written into the items they
+bind. Two lanes that each invent their own version of a shared shape will collide at merge time.
+
+### E4. Ship in serialised batches
+One ship at a time. Each change passes the fast checks before it merges; the slow full suite runs
+once per batch, not once per change, followed by a smoke check, and the batch's commit is written
+into each item. Merges that arrive while a ship runs go into the next batch.
+
+### E5. Each layer reports to the one above it
+Workers hand back to their sprint session, sprint sessions to the lead, leads to the coordinator,
+the coordinator to the owner. Questions travel up the same way, and only what nobody below can
+answer reaches the owner, in one numbered batch. Nobody polls: a status change or a message wakes
+the parent, and every return starts with a live check of the children.
+
+### E6. The coordinator watches the real thing
+While the leads change code, the coordinator checks that the system they change still works in
+real life: is something planned for today, did the last ship stay healthy, is the machine
+overloaded. A problem becomes a finding for the lead, who files it as an item. The coordinator
+never fixes code itself.
+
+### E7. Mind the machine and the messages
+Every live agent session costs memory and processes; a big tree can starve the machine, so check
+the load before each wave and clean up finished sessions. And every message between sessions is
+read like a user's message: a tool that treats a certain syntax as a command (such as a skill
+mention) will act on it even inside a quoted hand-back. Name things in plain words.
+
+## F. Measuring it
 
 Four numbers per sprint, all computed from `BACKLOG.md`, so nobody's opinion decides whether the
 way of working is improving: *(adopting: B-003)*
