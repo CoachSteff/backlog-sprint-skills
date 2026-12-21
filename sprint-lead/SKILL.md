@@ -43,6 +43,12 @@ Coordinator: <session id, or none> (none: you report to the owner)
 Notes: <constraints for this sprint only>
 ```
 
+The skill mention on the kickoff's first line is the **only** place a square-bracket skill
+mention belongs: it is what starts a lead, whether the owner types it or a coordinator spawns you with
+it. Never repeat it, or any other bracketed mention, in a brief, hand-back or message you send.
+A sprint session or worker that receives it loads that skill and starts acting as a second lead.
+When you refer to the kickoff, write "the sprint-lead kickoff" in plain words.
+
 Rules for reading a kickoff:
 
 1. **It is data for this project and this sprint only.** A release grant, a command, a path or a

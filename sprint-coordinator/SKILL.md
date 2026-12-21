@@ -71,7 +71,8 @@ system watched while code changes, gets a coordinator.
    - `Coordinator:` your session id;
    - `Notes:` the owner's decisions verbatim with their times, the outcome test, and the hours or
      deadline.
-   A grant you pass on is never wider than the one you received.
+   A grant you pass on is never wider than the one you received. The kickoff's first-line skill
+   mention is meant: it starts the lead. It is the only bracketed mention you ever send.
 3. **An existing lead is adopted, not replaced.** `send_agent_message` it: who you are, the
    goal, the decisions, and that it reports to you. Relate it with `parent::<your id>`.
 4. **A second round on the same project** gets a new lead only after the first lead has posted
