@@ -6,6 +6,12 @@ Each line ends with its backlog item.
 
 ## [Unreleased]
 
+## [1.4.1] - 2026-12-21
+
+### Fixed
+
+- `sprint` and `sprint-coordinator`: a worker or lead that ended its turn without handing back is recognised from the last line of its session log; `isActive` stays true after a turn ends, so the old check never fired (B-018).
+
 ## [1.4.0] - 2026-12-21
 
 ### Added

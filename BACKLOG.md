@@ -1,7 +1,7 @@
 ---
 title: Backlog — backlog-sprint-skills
 project: backlog-sprint-skills
-next_id: 18
+next_id: 19
 last_groomed: 2026-12-06
 ---
 
@@ -41,6 +41,12 @@ last_groomed: 2026-12-06
 ## Open
 ## Blocked
 ## Done
+### B-018 Detect a finished worker from its log, not from isActive  `P1`
+- Added: 2026-12-21 · source: maintainer, live watchdog test (a child that had ended its turn still reported isActive true)
+- Done when: the sprint skill's idle check and watchdog prompt, and the coordinator's lead check, read a final assistant line (isIntermediate false) in session.jsonl instead of isActive; no instruction relies on isActive being false.
+- Done: 2026-12-21 · evidence: grep finds isActive only in the warnings not to use it
+- Released: v1.4.1
+
 ### B-017 Give every delegating layer a watchdog  `P2`
 - Added: 2026-12-21 · source: maintainer, so a child that stalls or crashes still wakes its parent
 - Done when: the sprint skill has "Arm the watchdog (full mode)" with a reusable prompt; sprint-lead and sprint-coordinator point to it; one per parent, never per child; PATTERNS E5 and both manuals say so in one sentence each; no private tool or path named.
