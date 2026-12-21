@@ -27,7 +27,7 @@ last_groomed: 2026-12-06
 - Done when: step 5 says: a worker that is active but whose session.jsonl has not changed for 30 minutes is stalled; the lead reads its last message and branch and either messages it once or takes over from its worktree, and records which in the backlog line; the check is one shell command given in the skill.
 ### B-006 Close items only on checks that live in the repo  `P2`
 - Added: 2026-12-06 · source: maintainer review 2026-12-06 (check scripts lived in ignored folders)
-- Done when: the brief's hand-back asks for the command that proves each criterion and requires any script it runs to be committed in the repo, not in an ignored folder; `done` mode's evidence line cites that command; a shared check helper gets one home in the repo (LeftBrain lesson on shared check scripts).
+- Done when: the brief's hand-back asks for the command that proves each criterion and requires any script it runs to be committed in the repo, not in an ignored folder; `done` mode's evidence line cites that command; a shared check helper gets one home in the repo.
 ### B-007 Turn recurring gotchas into tests during a groom  `P3`
 - Added: 2026-12-06 · source: maintainer review 2026-12-06
 - Done when: groom has a step: every note in the project's memory or handover that describes a code invariant ("X must stay last", "add every new Y to Z") becomes a backlog item whose Done when is a test that fails when the invariant breaks.
