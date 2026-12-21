@@ -1,7 +1,7 @@
 ---
 title: Backlog — backlog-sprint-skills
 project: backlog-sprint-skills
-next_id: 17
+next_id: 18
 last_groomed: 2026-12-06
 ---
 
@@ -41,6 +41,12 @@ last_groomed: 2026-12-06
 ## Open
 ## Blocked
 ## Done
+### B-017 Give every delegating layer a watchdog  `P2`
+- Added: 2026-12-21 · source: maintainer, so a child that stalls or crashes still wakes its parent
+- Done when: the sprint skill has "Arm the watchdog (full mode)" with a reusable prompt; sprint-lead and sprint-coordinator point to it; one per parent, never per child; PATTERNS E5 and both manuals say so in one sentence each; no private tool or path named.
+- Done: 2026-12-21 · evidence: sections added; grep for automation-console and private paths finds nothing
+- Released: v1.4.0
+
 ### B-016 Keep the kickoff the only place for a bracketed skill mention  `P2`
 - Added: 2026-12-21 · source: maintainer review of v1.3.0
 - Done when: sprint-lead section 1 says the kickoff's first-line mention is the only bracketed skill mention and is never repeated in a brief, hand-back or message; sprint-coordinator says the same where it sends the kickoff; a grep finds no other bracketed skill mention in the repo.

@@ -6,6 +6,12 @@ Each line ends with its backlog item.
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-21
+
+### Added
+
+- `sprint`: arm one watchdog per delegating session, a scheduled check over all its children that wakes it as soon as one hands back, blocks, goes quiet or hits an error; `sprint-lead` and `sprint-coordinator` use it for their own children. PATTERNS.md and both manuals explain why (B-017).
+
 ## [1.3.1] - 2026-12-21
 
 ### Fixed
