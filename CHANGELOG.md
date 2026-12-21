@@ -6,6 +6,18 @@ Each line ends with its backlog item.
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-21
+
+### Added
+
+- `sprint/HARNESSES.md`: how the sprint skills run in Claude Code, Codex, Antigravity, Mistral Vibe and Gemini CLI, with the Craft Agents tool behind each step mapped to its equivalent there, tested launch lines and the traps found testing them (B-021).
+- `sprint/cli-worker.sh`: start a worker as a headless agent process in its own git worktree, and wait until one needs review; any installed tool can be the worker, whichever tool leads (B-021).
+- `sprint/vibe-pointers.sh`: lets Mistral Vibe load the skills, which it otherwise skips because their names are display names (B-021).
+
+### Changed
+
+- `sprint`, `sprint-lead` and `sprint-coordinator` have a CLI mode next to full and light mode, so workers, lanes and coordinators run outside Craft Agents; README, MANUAL.md and HANDLEIDING.md name the supported tools and how to start a skill in each (B-021).
+
 ## [1.4.3] - 2026-12-21
 
 ### Changed
@@ -84,7 +96,8 @@ Each line ends with its backlog item.
 - The `/sprint` skill: takes three to six ready items, briefs a worker for each, checks the result against the criteria and closes the item.
 - `PATTERNS.md`, `MANUAL.md` and its Dutch version `HANDLEIDING.md`, a diagram of how the pieces connect, and the CC BY-SA 4.0 licence.
 
-[Unreleased]: https://github.com/CoachSteff/backlog-sprint-skills/compare/v1.2.1...HEAD
+[Unreleased]: https://github.com/CoachSteff/backlog-sprint-skills/compare/v1.5.0...HEAD
+[1.5.0]: https://github.com/CoachSteff/backlog-sprint-skills/compare/v1.4.3...v1.5.0
 [1.2.1]: https://github.com/CoachSteff/backlog-sprint-skills/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/CoachSteff/backlog-sprint-skills/compare/v1.1.1...v1.2.0
 [1.1.1]: https://github.com/CoachSteff/backlog-sprint-skills/compare/v1.1.0...v1.1.1

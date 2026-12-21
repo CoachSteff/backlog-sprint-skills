@@ -1,7 +1,7 @@
 ---
 title: Backlog — backlog-sprint-skills
 project: backlog-sprint-skills
-next_id: 21
+next_id: 22
 last_groomed: 2026-12-06
 ---
 
@@ -41,6 +41,12 @@ last_groomed: 2026-12-06
 ## Open
 ## Blocked
 ## Done
+### B-021 Run the sprint skills in every agent tool, not only Craft Agents and Claude Code  `P1`
+- Added: 2026-12-21 · source: Steff, after v1.4.3 (Claude Code, Codex, Antigravity, Vibe and the rest)
+- Done when: `sprint/HARNESSES.md` maps every Craft Agents session tool the skills use to its equivalent in Claude Code, Codex, Antigravity, Mistral Vibe and Gemini CLI; `sprint/cli-worker.sh` starts a worker as a headless CLI process in its own worktree and waits for it; `sprint/vibe-pointers.sh` makes Vibe load the skills and its pointers pass Vibe's own validator; sprint, sprint-lead and sprint-coordinator describe CLI mode; README, MANUAL.md and HANDLEIDING.md name the tools and how to start a skill in each; no person's local path, machine or private project appears in the new files.
+- Done: 2026-12-21 · evidence: launcher tested with real workers committing in throwaway worktrees: Codex 0.174.0 and Antigravity 1.6.0 in parallel, Gemini CLI 0.73.0; Vibe 3.2.7's SkillMetadata accepts all four pointers and rejects the originals on `name`; a grep for local paths and private names in the changed files finds nothing
+- Released: v1.5.0
+
 ### B-020 Redraw the how-it-works diagram for the layers  `P2`
 - Added: 2026-12-21 · source: Steff, after v1.4.2
 - Done when: the diagram shows the coordinator, the sprint lead as the one who merges and ships, sprint sessions with workers, and the hand-back the watchdog guards; same CoachSteff identity, 8 cards or fewer is exceeded by one only if unavoidable; SVG and 3840x2160 PNG both updated; README alt text matches.
