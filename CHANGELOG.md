@@ -6,6 +6,15 @@ Each line ends with its backlog item.
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-21
+
+### Added
+
+- `sprint-coordinator` skill: the layer above several sprint leads, for a goal that spans projects or must run while the owner is away. It turns the goal into decisions, starts one lead per project, watches the live system, routes questions and gives one final report; it never builds, edits a backlog or ships (B-015).
+- `sprint-lead`: a shape choice (one sprint, lanes, coordinated) and a lanes section: one sprint session per theme, seams first, the lead as the only backlog writer, merger and shipper, serialised ship batches, hotfix workers, a machine-load check and per-item worktree removal (B-015).
+- `sprint`: what changes when it runs as a sprint session under a lead, and a rule against square-bracket skill mentions in messages between sessions (B-015).
+- PATTERNS.md section E, "Scaling up", with the roles table extended; MANUAL.md and HANDLEIDING.md explain lanes and the coordinator; README lists the fourth skill (B-015).
+
 ## [1.2.1] - 2026-12-21
 
 ### Changed
