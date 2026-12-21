@@ -6,6 +6,12 @@ Each line ends with its backlog item.
 
 ## [Unreleased]
 
+## [1.4.3] - 2026-12-21
+
+### Changed
+
+- The how-it-works diagram shows the sprint coordinator, the sprint lead as the one who merges and ships, sprint sessions with their workers, and the hand-back path the watchdog guards (B-020).
+
 ## [1.4.2] - 2026-12-21
 
 ### Changed

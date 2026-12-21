@@ -1,7 +1,7 @@
 ---
 title: Backlog — backlog-sprint-skills
 project: backlog-sprint-skills
-next_id: 20
+next_id: 21
 last_groomed: 2026-12-06
 ---
 
@@ -41,6 +41,12 @@ last_groomed: 2026-12-06
 ## Open
 ## Blocked
 ## Done
+### B-020 Redraw the how-it-works diagram for the layers  `P2`
+- Added: 2026-12-21 · source: Steff, after v1.4.2
+- Done when: the diagram shows the coordinator, the sprint lead as the one who merges and ships, sprint sessions with workers, and the hand-back the watchdog guards; same CoachSteff identity, 8 cards or fewer is exceeded by one only if unavoidable; SVG and 3840x2160 PNG both updated; README alt text matches.
+- Done: 2026-12-21 · evidence: 9 cards on the original 3 by 3 grid, built with the diagrammer builder; connectors rerouted so none crosses a card; PNG checked by eye
+- Released: v1.4.3
+
 ### B-019 Bring the README in line with four skills and the watchdog  `P2`
 - Added: 2026-12-21 · source: Steff, after v1.4.1
 - Done when: the questions table covers sprint-lead and sprint-coordinator; "How it fits together" names all four skills, shows the layers and mentions the watchdog; the Mermaid diagram renders on GitHub.
