@@ -1,8 +1,8 @@
 ---
 name: "Sprint"
-description: "Run one sprint against the project's BACKLOG.md: take three to six items, sharpen their done-criteria through four expert lenses, delegate each item to a worker (a Craft Agents session, or a Claude Code subagent), review the results against the criteria and close them in the backlog. The backlog says what; the sprint says who and how."
+description: "Run one sprint against the project's BACKLOG.md: take three to six items, sharpen their done-criteria through four expert lenses, delegate each item to a worker (a Craft Agents session, a headless agent CLI process in Claude Code, Codex, Antigravity, Vibe or Gemini CLI, or a subagent), review the results against the criteria and close them in the backlog. The backlog says what; the sprint says who and how."
 alwaysAllow: ["Read", "Bash", "Write", "Edit"]
-requires: "The backlog skill. Full mode: Craft Agents session tools (spawn_session, list_sessions, get_session_info, set_session_labels, set_session_status, send_agent_message). Light mode: Claude Code's Agent tool."
+requires: "The backlog skill. Full mode: Craft Agents session tools (spawn_session, list_sessions, get_session_info, set_session_labels, set_session_status, send_agent_message). CLI mode: a shell and at least one agent CLI (claude, codex, agy, vibe or gemini), driven by cli-worker.sh beside this file. Light mode: a harness subagent tool such as Claude Code's Agent tool."
 ---
 
 # Sprint: Plan, Delegate, Review, Close
@@ -35,7 +35,7 @@ section). Above several leads sits the `sprint-coordinator` skill.
 
 When your brief says you are sprint session `<letter>` for a lead, you run steps 0 to 5 for your
 lane's items with these differences. The lead keeps the jobs that need one owner per project.
-This needs full mode: a subagent cannot start subagents of its own.
+This needs full or CLI mode: a subagent cannot reliably start subagents of its own.
 
 | Step | Changes to |
 |---|---|
@@ -49,17 +49,23 @@ This needs full mode: a subagent cannot start subagents of its own.
 A seam named in your brief comes first: the item that ships it goes to the lead before the items
 that build on it. Never invent your own version of a shared type, table or contract.
 
-## Two modes
+## Three modes
 
-| | Full mode (Craft Agents) | Light mode (Claude Code and others) |
-|---|---|---|
-| Worker | a separate session made with `spawn_session` | a subagent made with the `Agent` tool |
-| Visible to the user | yes: each worker is its own session in the sidebar, with labels and status | no: the subagent runs inside your session and only its report comes back |
-| Review | asynchronous, when a worker sets `needs-review` | immediate, when the subagent returns |
-| Steps | 0 to 6 | 0, 1, 4, 5, 6 (skip 2 and 3) |
+| | Full mode (Craft Agents) | CLI mode (any harness with a shell) | Light mode (subagents) |
+|---|---|---|---|
+| Worker | a separate session made with `spawn_session` | a headless `claude`, `codex`, `agy`, `vibe` or `gemini` process started with `cli-worker.sh`, in its own worktree | a subagent made with the harness's subagent tool |
+| Visible to the user | yes: each worker is its own session in the sidebar, with labels and status | its log and final message, in the sprint's run dir | no: only its report comes back |
+| Review | asynchronous, when a worker sets `needs-review` | when `cli-worker.sh wait` returns | immediate, when the subagent returns |
+| Steps | 0 to 6 | 0, 1, 4, 5, 6; step 2 shrinks to the `Sprint:` lines and `git worktree list` | 0, 1, 4, 5, 6 (skip 2 and 3) |
 
-Detect the mode from your tools: `spawn_session` available means full mode. With neither
-`spawn_session` nor `Agent`, do step 1 (plan), post it, and stop.
+`HARNESSES.md` beside this file maps every Craft Agents tool used below to its equivalent in Claude
+Code, Codex, Antigravity, Mistral Vibe and Gemini CLI, with the tested launch lines, the CLI-mode
+hand-back paragraph for the brief, and the traps. Outside Craft Agents, CLI mode is the default for
+code items: each worker is a real process with its own worktree, any harness and model can be a
+worker, and it nests, so lanes work too.
+
+Detect the mode from your tools: `spawn_session` available means full mode; a shell means CLI
+mode. With neither a shell nor a subagent tool, do step 1 (plan), post it, and stop.
 
 ---
 

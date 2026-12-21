@@ -97,6 +97,7 @@ sprint.
 Drop the folders into your agent's `skills/` directory:
 
 - **Claude Code:** `~/.claude/skills/` (global) or `.claude/skills/` (per project)
+- **Codex, Antigravity, Mistral Vibe, Gemini CLI:** `~/.agents/skills/` (global) or `.agents/skills/` (per project); all four read it
 - **Craft Agents:** your workspace's `skills/` folder
 
 ```
@@ -106,6 +107,9 @@ skills/
 │   └── icon.svg
 ├── sprint/
 │   ├── SKILL.md
+│   ├── HARNESSES.md
+│   ├── cli-worker.sh
+│   ├── vibe-pointers.sh
 │   └── icon.svg
 ├── sprint-lead/
 │   ├── SKILL.md
@@ -115,15 +119,26 @@ skills/
     └── icon.svg
 ```
 
-`/backlog` needs only `git` and a shell. `/sprint` runs in two modes:
+**Mistral Vibe** only loads a skill whose `name:` is its folder name, and these skills carry
+display names for Craft Agents. Run `bash ~/.agents/skills/sprint/vibe-pointers.sh ~/.agents/skills`
+once after installing or updating; it gives Vibe a small pointer per skill.
+
+Start a skill with `/backlog` in Claude Code, Antigravity and Vibe, `$backlog` in Codex, or by
+asking for it in Gemini CLI. `/backlog` needs only `git` and a shell. `/sprint` picks one of three
+modes from the tools it finds:
 
 - **Craft Agents (full mode):** every worker is a separate session you can see in the sidebar,
   linked to the sprint with labels. The first sprint in a workspace offers to add the few labels
   and statuses it needs.
-- **Claude Code (light mode):** workers are subagents inside your session. Same planning, same
-  review, but you only see their reports.
+- **Any tool with a shell (CLI mode):** every worker is a headless agent process (`claude`,
+  `codex`, `agy`, `vibe` or `gemini`) in its own git worktree, started and awaited by
+  `sprint/cli-worker.sh`. A Codex lead can run Claude Code workers and the other way round.
+  `sprint/HARNESSES.md` has the launch line per tool and the traps found testing them.
+- **Subagents (light mode):** for small non-code items, workers can be subagents inside your
+  session. Same planning, same review, but you only see their reports.
 
-Lanes and the coordinator need full mode, because a subagent cannot start subagents of its own.
+Lanes and the coordinator need full or CLI mode, because a subagent cannot reliably start
+subagents of its own.
 The layers, from the top: coordinator (one per goal), sprint lead (one per project), sprint
 session (one per lane), worker (one per item). Use only the layers the work needs; most sprints
 are a lead and its workers. [PATTERNS.md](PATTERNS.md), section E, explains why each layer exists.

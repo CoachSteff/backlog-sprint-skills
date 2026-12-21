@@ -2,7 +2,7 @@
 name: "Sprint Coordinator"
 description: "Coordinate a goal that is bigger than one sprint: turn the project owner's goal into decisions and kickoffs, start one sprint lead per project (each may run several sprint sessions with their own workers), watch the live system while they work, route questions and decisions up and down, and give the one final report. Never builds, never edits a backlog, never merges or ships. Use when a goal spans projects, runs for hours, or has to keep going while the owner is away."
 alwaysAllow: ["Read", "Bash"]
-requires: "The sprint-lead, sprint and backlog skills; Craft Agents session tools (spawn_session, list_sessions, get_session_info, send_agent_message, set_session_status); a way to schedule a check at a set time, if the harness has one."
+requires: "The sprint-lead, sprint and backlog skills. In Craft Agents: the session tools (spawn_session, list_sessions, get_session_info, send_agent_message, set_session_status). In any other harness: a shell, at least one agent CLI and sprint/cli-worker.sh (see sprint/HARNESSES.md). A way to schedule a check at a set time, if the harness has one."
 ---
 
 # Sprint Coordinator: One Goal, Several Leads
@@ -30,6 +30,13 @@ Owner
 | Sprint session | `sprint`, as a sprint session | one per lane | sharpening its items, one worker per item, reviewing each against its criteria | backlog edits, merging to the default branch, shipping, live switches |
 | Worker | the brief from `sprint` | one per item | building and proving one item in its own worktree | delegating, merging, anything outward-facing not in its brief |
 | Helper | the harness's subagent tool | any | a lookup or parallel read inside one session's turn | work the owner should be able to open or review |
+
+**Outside Craft Agents** (Claude Code, Codex, Antigravity, Vibe, Gemini CLI) the same tree runs as
+headless CLI processes: each lead is started with `sprint/cli-worker.sh start` in its project's
+directory, with the kickoff as its brief file and a run dir of its own, and you `cli-worker.sh
+wait` on those run dirs instead of waiting for statuses and messages. A lead there cannot ask you
+anything while it runs, so collect every decision before you start it, and read its questions
+from its final message. The sprint skill's `HARNESSES.md`, sections 2 and 5, has the mapping.
 
 **Pick the smallest tree that fits.** A handful of items in one project is one sprint, started
 with `sprint-lead`. More than six items or several independent themes in one project is a lead

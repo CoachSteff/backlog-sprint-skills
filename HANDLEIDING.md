@@ -1,6 +1,6 @@
 # Handleiding: werk plannen met een AI-agent
 
-Een praktische gids bij de skills `/backlog`, `/sprint` en `/sprint-lead`. Voor wie met een AI-agent (Claude Code, Craft Agents) over meerdere sessies heen bouwt en wil stoppen met werk verliezen tussen chats, en met "klaar" aannemen op het woord van de agent.
+Een praktische gids bij de skills `/backlog`, `/sprint` en `/sprint-lead`. Voor wie met een AI-agent (Craft Agents, Claude Code, Codex, Antigravity, Mistral Vibe, Gemini CLI) over meerdere sessies heen bouwt en wil stoppen met werk verliezen tussen chats, en met "klaar" aannemen op het woord van de agent.
 
 ## Het probleem
 
@@ -30,7 +30,7 @@ De sprintleider, dat is de sessie waarin je `/sprint` typt, kiest eerst items: o
 
 Daarna scherpt hij elk item aan door vier lenzen. Wat zou een topexpert hier toevoegen of weigeren? Van welk ruw materiaal moet het werk vertrekken? Welke methode of welk hulpmiddel past? En vooral: kan elke regel van *Done when* nagekeken worden door iemand die er niet bij was? De aangescherpte criteria gaan terug in de backlog, zodat ze de sprint overleven.
 
-Vervolgens gaat elk item naar een **worker** met een volledige opdracht: doel, context, methode, criteria, en wat verboden terrein is. De worker ziet niets van jullie gesprek, dus de opdracht moet op zichzelf staan. In Craft Agents is elke worker een aparte sessie die je kan openen en volgen; in Claude Code is het een subagent die verslag uitbrengt.
+Vervolgens gaat elk item naar een **worker** met een volledige opdracht: doel, context, methode, criteria, en wat verboden terrein is. De worker ziet niets van jullie gesprek, dus de opdracht moet op zichzelf staan. In Craft Agents is elke worker een aparte sessie die je kan openen en volgen. In Claude Code, Codex, Antigravity, Vibe of Gemini CLI is het een aparte agent die op de achtergrond draait, in een eigen kopie van de code, en die verslag uitbrengt als hij klaar is; dat mag zelfs een andere tool zijn dan die waarin je de sprint leidt.
 
 Als een worker iets teruggeeft, draait de sprintleider elk criterium zelf opnieuw. Alles slaagt: het item gaat dicht, met het bewijs in de backlog. Eén faalt: het werk gaat terug, met precies het criterium dat faalde. Na drie mislukte pogingen gaat het item naar Blocked en wordt het een vraag aan jou. Een criterium wordt nooit afgezwakt zodat het toch slaagt.
 
@@ -60,7 +60,7 @@ Twee regels houden de lanes uit elkaars vaarwater. **Eerst de naad**: hebben twe
 
 **Een coördinator.** Loopt een doel over meerdere projecten, of moet het blijven draaien terwijl jij weg bent, start dan `/sprint-coordinator`. Die maakt van je doel een resultaat met een test ("vanavond publiceert elk kanaal zonder dat ik moet tikken"), stelt je de beslissingen die alleen jij kan nemen in één genummerde reeks voor je vertrekt, en start per project een sprint lead met die beslissingen in de kickoff. Terwijl de sprint leads werken, bewaakt hij het echte systeem in plaats van de code, geeft hij problemen als bevinding door aan de juiste sprint lead, beantwoordt hij hun vragen vanuit jouw vastgelegde beslissingen, en geeft hij jou één eindverslag. Hij bouwt nooit, schrijft nooit in een backlog en zet nooit iets live.
 
-Elke laag rapporteert aan de laag erboven, en niemand blijft pollen: workers aan hun sprintsessie, sprintsessies aan de sprint lead, sprint leads aan de coördinator. Omdat een kind dat vastloopt of crasht nooit iets meldt, zet elke ouder één geplande waakhond die al zijn kinderen elk half uur nakijkt en de ouder alleen wekt als er een hem nodig heeft. Lanes en een coördinator vragen Craft Agents, want een subagent in Claude Code kan zelf geen subagents starten. Eén praktische waarschuwing: berichten tussen sessies worden gelezen zoals jouw eigen berichten, dus een skill-vermelding tussen vierkante haken in een terugmelding wordt als opdracht uitgevoerd. Agents noemen skills daarom in gewone woorden.
+Elke laag rapporteert aan de laag erboven, en niemand blijft pollen: workers aan hun sprintsessie, sprintsessies aan de sprint lead, sprint leads aan de coördinator. Omdat een kind dat vastloopt of crasht nooit iets meldt, zet elke ouder één geplande waakhond die al zijn kinderen elk half uur nakijkt en de ouder alleen wekt als er een hem nodig heeft. Lanes en een coördinator werken in Craft Agents, en in elke andere tool zodra de workers als achtergrond-agents draaien in plaats van als subagents, want een subagent kan zelf niet betrouwbaar subagents starten. Eén praktische waarschuwing: berichten tussen sessies worden gelezen zoals jouw eigen berichten, dus een skill-vermelding tussen vierkante haken in een terugmelding wordt als opdracht uitgevoerd. Agents noemen skills daarom in gewone woorden.
 
 ## Beslisschema
 

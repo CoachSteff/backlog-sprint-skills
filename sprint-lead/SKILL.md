@@ -1,8 +1,8 @@
 ---
 name: "Sprint Lead"
-description: "Act as the sprint lead for one project: run one sprint with the sprint skill as an orchestrator, or several at once through sprint sessions (lanes), as the only backlog writer, merger and shipper, in Craft Agents (worker sessions) or in another harness (Claude Code subagents, or plan only). Adds what the sprint skill leaves open: a kickoff contract, verified project facts, cost-first model choice per worker with one-tier escalation on failure, lean worker context, lock rules for shared resources, explicit release authority, and a sprint review with evidence, risks and numbered questions."
+description: "Act as the sprint lead for one project: run one sprint with the sprint skill as an orchestrator, or several at once through sprint sessions (lanes), as the only backlog writer, merger and shipper, in Craft Agents (worker sessions) or in any other harness (headless CLI workers from Claude Code, Codex, Antigravity, Vibe or Gemini CLI; subagents; or plan only). Adds what the sprint skill leaves open: a kickoff contract, verified project facts, cost-first model choice per worker with one-tier escalation on failure, lean worker context, lock rules for shared resources, explicit release authority, and a sprint review with evidence, risks and numbered questions."
 alwaysAllow: ["Read", "Bash", "Write", "Edit"]
-requires: "The sprint and backlog skills, and the project's release process if it has one. Full mode: Craft Agents session tools (spawn_session, list_sessions, get_session_info, set_session_labels, set_session_status, send_agent_message). Light mode: a harness subagent tool with a model choice, such as Claude Code's Agent tool."
+requires: "The sprint and backlog skills, and the project's release process if it has one. Full mode: Craft Agents session tools (spawn_session, list_sessions, get_session_info, set_session_labels, set_session_status, send_agent_message). CLI mode: a shell and at least one agent CLI, driven by sprint/cli-worker.sh (see sprint/HARNESSES.md). Light mode: a harness subagent tool with a model choice, such as Claude Code's Agent tool."
 ---
 
 # Sprint Lead: Orchestrate One Project
@@ -90,18 +90,21 @@ Post the card with the sprint plan (`sprint` step 1).
 
 ## 3. Pick the harness mode
 
-| | Full mode: Craft Agents | Light mode: Claude Code and similar | Plan only |
-|---|---|---|---|
-| When | `spawn_session` is available | no `spawn_session`, but a subagent tool that takes a model (Claude Code `Agent`) | neither |
-| Worker | a session, per the `sprint` skill | a subagent, `isolation: "worktree"` for code items | none |
-| Models | `spawn_session` with `help: true` lists connections and models; pass `llmConnection`, `model`, `thinkingLevel` | the tool's `model` choices (e.g. `haiku`, `sonnet`, `opus`) | n/a |
-| Survey, labels, statuses | `sprint` steps 2 and 3 | skipped: subagents have none | n/a |
-| Review | when a worker rings `needs-review` | when the subagent returns | n/a |
-| Backlog `Sprint:` line | `worker: <session id>` | `worker: subagent` | none |
+The full mapping, per harness, with the tested launch lines and their traps, is `HARNESSES.md` in
+the sprint skill's folder. Read it whenever `spawn_session` is not in your tools.
+
+| | Full mode: Craft Agents | CLI mode: any harness with a shell | Light mode: subagents | Plan only |
+|---|---|---|---|---|
+| When | `spawn_session` is available | no `spawn_session`; the default outside Craft Agents | a non-code item, and a subagent tool that takes a model | no shell, no subagents |
+| Worker | a session, per the `sprint` skill | a headless `claude`, `codex`, `agy`, `vibe` or `gemini` process from `sprint/cli-worker.sh`, own worktree | a subagent (Claude Code `Agent` with `isolation: "worktree"`, Antigravity `invoke_subagent` with workspace `branch`) | none |
+| Models | `spawn_session` with `help: true` lists connections and models; pass `llmConnection`, `model`, `thinkingLevel` | any installed CLI and its models (HARNESSES.md section 3), whichever harness you run in | the tool's `model` choices | n/a |
+| Survey, labels, statuses | `sprint` steps 2 and 3 | `cli-worker.sh status`, `git worktree list`, the `Sprint:` lines | the `Sprint:` lines | n/a |
+| Review | when a worker rings `needs-review` | when `cli-worker.sh wait` returns | when the subagent returns | n/a |
+| Backlog `Sprint:` line | `worker: <session id>` | `worker: <harness>:<model> pid <pid>` | `worker: subagent` | none |
 
 In Craft Agents, never use in-process helpers as workers; they have no place in the session tree.
 In plan-only mode, do sections 1, 2 and the `sprint` skill's step 1, post the plan, and recommend
-running it from Craft Agents or Claude Code. Do not execute the items yourself to make up for the
+running it from a harness with a shell. Do not execute the items yourself to make up for the
 missing workers: the lead reviews, and nobody reviews their own work.
 
 ## 3b. Pick the shape
@@ -112,13 +115,15 @@ missing workers: the lead reviews, and nobody reviews their own work.
 | Lanes | more than six items, or two or more themes that can move independently | you, then one sprint session per lane, then one worker per item (section 6) |
 | Coordinated | the goal spans projects, or must run while the owner is away with the live system watched | a coordinator above you (`sprint-coordinator`); you are one of its leads, in either shape |
 
-Write the shape in the plan. Lanes need full mode: a harness subagent cannot start subagents of
-its own, so in light mode run the lanes one after another as single sprints.
+Write the shape in the plan. Lanes need full or CLI mode (HARNESSES.md section 5): a harness
+subagent cannot reliably start subagents of its own, so in light mode run the lanes one after
+another as single sprints.
 
 When a coordinator started you (`Coordinator:` in the kickoff), you report to it: questions,
 findings that belong to another project, and your review go to it with `send_agent_message`, and
 you set `needs-review` on yourself when the review is posted. The owner's answers reach you
-through it, verbatim and with their time.
+through it, verbatim and with their time. Started as a CLI process outside Craft Agents, you have
+no messages: everything for the coordinator goes into your final message, which is your review.
 
 ## 4. Model per worker: cost first, step up on failure
 
