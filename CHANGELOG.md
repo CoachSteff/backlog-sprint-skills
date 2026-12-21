@@ -6,6 +6,12 @@ Each line ends with its backlog item.
 
 ## [Unreleased]
 
+## [1.4.2] - 2026-12-21
+
+### Changed
+
+- README: the questions table covers the sprint lead and the coordinator, and "How it fits together" shows the layers in a diagram and explains the single owner of backlog and shipping and the watchdog (B-019).
+
 ## [1.4.1] - 2026-12-21
 
 ### Fixed

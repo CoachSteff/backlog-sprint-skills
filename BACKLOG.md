@@ -1,7 +1,7 @@
 ---
 title: Backlog — backlog-sprint-skills
 project: backlog-sprint-skills
-next_id: 19
+next_id: 20
 last_groomed: 2026-12-06
 ---
 
@@ -41,6 +41,12 @@ last_groomed: 2026-12-06
 ## Open
 ## Blocked
 ## Done
+### B-019 Bring the README in line with four skills and the watchdog  `P2`
+- Added: 2026-12-21 · source: Steff, after v1.4.1
+- Done when: the questions table covers sprint-lead and sprint-coordinator; "How it fits together" names all four skills, shows the layers and mentions the watchdog; the Mermaid diagram renders on GitHub.
+- Done: 2026-12-21 · evidence: README sections updated; diagram checked on the GitHub page after the push
+- Released: v1.4.2
+
 ### B-018 Detect a finished worker from its log, not from isActive  `P1`
 - Added: 2026-12-21 · source: maintainer, live watchdog test (a child that had ended its turn still reported isActive true)
 - Done when: the sprint skill's idle check and watchdog prompt, and the coordinator's lead check, read a final assistant line (isIntermediate false) in session.jsonl instead of isActive; no instruction relies on isActive being false.
