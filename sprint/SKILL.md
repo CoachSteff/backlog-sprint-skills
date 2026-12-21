@@ -27,6 +27,28 @@ Nothing is delegated that is not a backlog item. New work goes into the backlog 
 **Fixed scope, not fixed time.** A sprint is three to six items. Work discovered during the
 sprint goes into the backlog, not into this sprint.
 
+**Bigger work gets layers.** The `sprint-lead` skill wraps these steps for one project, and can
+run several sprints at once, each as a **sprint session** running this skill under the lead (next
+section). Above several leads sits the `sprint-coordinator` skill.
+
+## As a sprint session
+
+When your brief says you are sprint session `<letter>` for a lead, you run steps 0 to 5 for your
+lane's items with these differences. The lead keeps the jobs that need one owner per project.
+This needs full mode: a subagent cannot start subagents of its own.
+
+| Step | Changes to |
+|---|---|
+| 0 | The brief's project facts were verified by the lead today; use them, and report one that fails instead of re-verifying all of them. |
+| 1 | No intake, no picking, no groom: your items are in the brief. Sharpen them through the four lenses, then **send** the sharpened criteria to the lead with `send_agent_message`; do not edit `BACKLOG.md`. Post your lane plan and carry on. |
+| 2, 3 | Unchanged. You are the parent: `parent::<your id>` on your workers. |
+| 4 | Unchanged, plus in each brief: the worker pushes its branch or opens a pull request and never merges it. Send each `Sprint:` line to the lead instead of writing it. |
+| 5 | A pass is not a close: send the lead `ready to merge: <ID> <PR or branch>` with your evidence per criterion. The lead merges, ships, checks it live and closes it. A fail goes back to the worker as usual; the attempt count goes to the lead. |
+| 6 | No release, no worktree cleanup, no backlog. Findings go to the lead as proposed items (title, why, `Done when`). When every item of the lane is ready to merge or blocked, post a short lane review and `set_session_status("needs-review")` on yourself. |
+
+A seam named in your brief comes first: the item that ships it goes to the lead before the items
+that build on it. Never invent your own version of a shared type, table or contract.
+
 ## Two modes
 
 | | Full mode (Craft Agents) | Light mode (Claude Code and others) |
@@ -165,12 +187,25 @@ input, post what you need and set_session_status("blocked"). Load both tools fir
 ToolSearch "select:mcp__session__set_session_status,mcp__session__send_agent_message".
 If they are not available, say so in one line and end your turn with the hand-back note as
 your final message; the sprint lead reads it. Never guess a recipient with SendMessage.
+In any message to another session, name a skill in plain words; never write a skill mention
+in square brackets.
 ```
 
 Then record the link in the backlog: move the item to `Doing` and add one line,
 `- Sprint: <your session id> · worker: <worker session id or "subagent"> · attempt: 1`. Commit
 the backlog. That line lets you, or a session after compaction, rebuild the sprint from the file
 instead of from memory.
+
+### Messages between sessions
+
+A brief, a hand-back and every `send_agent_message` arrive in the other session as a user
+message, and Craft Agents reads a square-bracket skill mention in any user message as a skill
+call. If no skill has that slug, it rejects the whole turn: the session never sees the message
+and stops with `Skill(s) not found`. This has happened with a brief, and with a hand-back that
+only quoted the pattern. So in anything you send, name a skill in plain words ("the sprint
+skill", "/sprint"), and when you quote the syntax, describe it instead of writing it. A session
+that went quiet right after a message reached it: look for a `"type":"error"` entry at the end of
+its `session.jsonl` first.
 
 ## Step 5. Review
 
@@ -241,6 +276,8 @@ back, and say so in the sprint review.
 - Do not close or archive live sessions.
 - Do not close an item without evidence on every criterion, or report a status from memory.
 - Do not let a worker take an outward-facing action its brief does not explicitly allow.
+- Do not write a skill mention in square brackets in any message to another session.
+- As a sprint session, do not edit the backlog, merge to the default branch, ship or release.
 
 ---
 
