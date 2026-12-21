@@ -53,9 +53,9 @@ their own and cannot nest, so they are for lookups and small non-code items.
 
 Tested on 21 Dec 2026 through `cli-worker.sh` in throwaway worktrees, each worker asked to commit a
 file and hand back per criterion: **Codex 0.174.0, Antigravity 1.6.0 and Gemini CLI 0.73.0 passed,
-two at a time in parallel.** Claude Code needs a current CLI login (`claude auth login`). The Vibe
-CLI (`uv tool install --python 3.14 mistral-vibe`) needs a Mistral API key or `vibe --setup` first;
-the Vibe app's sign-in does not carry over.
+two at a time in parallel, and so did Claude Code 2.1.332 and Mistral Vibe 3.2.7.** Each CLI needs
+its own sign-in once: `claude auth login`, and for the Vibe CLI (`uv tool install --python 3.14
+mistral-vibe`) `vibe --setup` or a Mistral API key; the Vibe app's sign-in does not carry over.
 
 Known traps, each seen in that test:
 

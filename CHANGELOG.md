@@ -6,6 +6,10 @@ Each line ends with its backlog item.
 
 ## [Unreleased]
 
+### Changed
+
+- `sprint/HARNESSES.md`: Claude Code and Mistral Vibe workers are now tested too, with the sign-in each CLI needs (B-021).
+
 ## [1.5.0] - 2026-12-21
 
 ### Added
