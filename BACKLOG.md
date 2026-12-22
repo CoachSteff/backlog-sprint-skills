@@ -1,7 +1,7 @@
 ---
 title: Backlog — backlog-sprint-skills
 project: backlog-sprint-skills
-next_id: 24
+next_id: 27
 last_groomed: 2026-12-06
 ---
 
@@ -39,6 +39,21 @@ last_groomed: 2026-12-06
 
 
 ## Open
+
+### B-024 Choose the authoritative backlog before capture or sprint intake  `P2`
+- Added: 2026-12-22 · source: usability and interoperability review
+- Done when: Walk the public backlog and sprint intake instructions against native-only, upstream-only, mixed, empty and unreadable fixtures, including .backlog/ and a custom path. Both skills identify the same store; mixed requires explicit choice, unreadable stops, and upstream-only never gets a shadow BACKLOG.md or a write during discovery. Record expected outcomes in both manuals.
+- Checked: 2026-12-22, backlog/SKILL.md instructs the agent to create a missing root file; sprint step 0 looks for that file. Upstream Backlog.md can already own the repo under a configured directory.
+
+### B-025 Plan an upstream-backed sprint without inventing Ready items  `P2`
+- Added: 2026-12-22 · source: usability and interoperability review
+- Done when: Publish a worked plan-only example using upstream CLI JSON and the original task IDs: one approved task with satisfied dependencies is selectable; an unapproved task, a dependency-blocked task and an unmapped status are not. Preserve AC and Definition of Done as separate checks; show missing CLI/version fallback with no writes, no second queue and no workers started.
+- Checked: 2026-12-22, sprint step 1 picks Doing then Ready; upstream config.yml allows custom statuses, and its dependency-ready filter does not signify owner approval.
+
+### B-026 Preserve owner-approved criteria during sprint sharpening  `P2`
+- Added: 2026-12-22 · source: usability and interoperability review
+- Done when: In the public sprint instructions and brief, each lens may report no change. In worked examples an already testable criterion stays verbatim, a verification detail can be added without changing the outcome, and a proposal that changes the outcome is recorded separately pending owner approval. Lane and standalone examples use the same rule.
+- Checked: 2026-12-22, sprint step 1 requires each of four lenses to change the item and writes criteria back; a fully specified request can acquire unapproved scope.
 ## Blocked
 ## Done
 ### B-023 Call the sprint lead the lead of one sprint  `P2`
