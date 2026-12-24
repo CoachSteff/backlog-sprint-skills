@@ -1,7 +1,7 @@
 ---
 title: Backlog — backlog-sprint-skills
 project: backlog-sprint-skills
-next_id: 27
+next_id: 28
 last_groomed: 2026-12-06
 ---
 
@@ -54,6 +54,12 @@ last_groomed: 2026-12-06
 - Added: 2026-12-22 · source: usability and interoperability review
 - Done when: In the public sprint instructions and brief, each lens may report no change. In worked examples an already testable criterion stays verbatim, a verification detail can be added without changing the outcome, and a proposal that changes the outcome is recorded separately pending owner approval. Lane and standalone examples use the same rule.
 - Checked: 2026-12-22, sprint step 1 requires each of four lenses to change the item and writes criteria back; a fully specified request can acquire unapproved scope.
+
+### B-027 Describe the reserved format fields and checklists in the public skills  `P3`
+- Added: 2026-12-24 · source: a Tabletop format review, Dec 2026
+- Done when: the public backlog and sprint skills describe `format_version`, `Depends on` with IDs, and the `Acceptance criteria:` and `Definition of Done:` checklists; state that an item may be Ready with acceptance criteria and no `Done when`; give the rule that ticks and existing checklist lines are never removed or replaced; a repeat sharpen run on an item with checklists keeps every tick.
+- Checked: 2026-12-24, the review found a sharpen run that removed ticked boxes and replaced checklist lines. Related to B-026.
+- Notes: matters only once the new BACKLOG.md format is switched on in the Tabletop app (off today).
 ## Blocked
 ## Done
 ### B-023 Call the sprint lead the lead of one sprint  `P2`
